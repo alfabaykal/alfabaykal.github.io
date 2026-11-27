@@ -1,0 +1,92 @@
+/* Baikal ice: deep water, clear ice, winter sky. */
+:root {
+  --water: #0d3a4d;
+  --ice: #eef5f7;
+  --sky: #2b7aa1;
+  --stone: #56646d;
+  --frost: #cfe2e9;
+  --paper: #ffffff;
+  --text: var(--water);
+  --muted: var(--stone);
+  --bg: var(--ice);
+  --line: var(--frost);
+  --link: var(--sky);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6f0f3;
+    --muted: #93a7b0;
+    --bg: #07212c;
+    --line: #17404f;
+    --link: #7cc1e0;
+    --paper: #0d3a4d;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Golos Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1rem 5rem;
+}
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2 { line-height: 1.15; margin: 0; }
+
+.wordmark {
+  font: 600 clamp(2.5rem, 9vw, 4.25rem)/1 "Unbounded", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font: 600 1.25rem/1.3 "Unbounded", system-ui, sans-serif;
+  margin: 3.5rem 0 1rem;
+}
+
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--muted); max-width: 32rem; }
+.muted { color: var(--muted); }
+
+.back { display: inline-block; margin-bottom: 2.5rem; }
+
+/* Project list: one row per project, a line between rows. */
+.projects { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.projects li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.projects img { width: 3rem; height: 3rem; }
+.projects h3 { margin: 0 0 0.25rem; font: 600 1.0625rem/1.3 "Unbounded", system-ui, sans-serif; }
+.projects p { margin: 0; color: var(--muted); }
+
+ol.steps { padding-left: 1.25rem; }
+ol.steps li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
