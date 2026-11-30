@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fowl</title>
+  <meta name="description" content="fowl keeps your Mac and its display awake with one key from F13 to F19 on the full-size Magic Keyboard.">
+  <link rel="icon" href="/fowl/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .hero { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+    /* A white Magic Keyboard key. Pressing it wakes the owl, the way F18 wakes fowl. */
+    .key {
+      width: 7rem; height: 7rem;
+      border: 0; border-radius: 1.1rem;
+      background: linear-gradient(#ffffff, #f1f3f5);
+      box-shadow: 0 1px 0 #d4d9dd, 0 6px 0 #c3cad0, 0 10px 18px rgba(13, 58, 77, 0.18);
+      color: #4a545b;
+      font: 400 1.05rem/1 "Golos Text", system-ui, sans-serif;
+      display: grid; place-items: end start;
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+    }
+    .key:active { transform: translateY(5px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 4px 8px rgba(13, 58, 77, 0.18); }
+
+    /* The menu bar owl, as macOS shows it: black on a light bar, white on a dark one. */
+    .menubar {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-top: 0.75rem; padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem; background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 0.9375rem; color: var(--muted);
+    }
+    .menubar img { width: 18px; height: 18px; }
+    @media (prefers-color-scheme: dark) { .menubar img { filter: invert(1); } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">alfabaykal</a>
+
+    <div class="hero">
+      <div>
+        <button class="key" id="key" type="button" aria-pressed="false" aria-describedby="owl-state">F18</button>
+        <div class="menubar">
+          <img id="owl" src="/fowl/owl-asleep.png" alt="">
+          <span id="owl-state" aria-live="polite">Your Mac may sleep</span>
+        </div>
+      </div>
+      <h1 class="wordmark">fowl</h1>
+    </div>
+
+    <p class="lede">One key from F13 to F19 keeps your Mac and its display awake. Press it again and they can sleep.</p>
+
+    <p>The full-size Magic Keyboard has seven function keys that macOS leaves empty. fowl gives F18 a job: press it and the owl in the menu bar opens its eyes. Your Mac stays awake through a long download, a film or a dashboard on the wall, until you press F18 again.</p>
+
+    <h2>Set it up</h2>
+    <ol class="steps">
+      <li>Install fowl from the Mac App Store. It is free and coming soon.</li>
+      <li>Open it. An owl appears in the menu bar.</li>
+      <li>Press F18. To use another key, pick one from F13 to F19 in the owl's menu.</li>
+    </ol>
+
+    <h2>Keep awake for a while</h2>
+    <p>The owl's menu keeps your Mac awake for 30 minutes, 1 hour or 2 hours, then lets it sleep on its own. Turn on "Let the Display Sleep" if the Mac should keep working while the screen goes dark.</p>
+
+    <h2>Questions</h2>
+    <p><b>Will it drain my MacBook?</b> On battery, fowl turns itself off at a level you pick (20&nbsp;% by default) and tells you why.</p>
+    <p><b>Does it keep a closed MacBook awake?</b> No. With the lid closed, a MacBook stays awake only on power with an external display, as macOS allows.</p>
+    <p><b>The key does nothing.</b> Another app may hold it. The owl's menu says so; pick a different key there.</p>
+    <p><b>I hid the owl.</b> Open fowl again from Applications or Launchpad. Its settings window lets you show the owl again.</p>
+    <p><b>Does it need Accessibility access?</b> No. fowl runs in the App Store sandbox and asks for no permissions.</p>
+
+    <h2>Support</h2>
+    <p>Found a bug or have an idea? <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</p>
+    <p>fowl is free. If the owl saves you a few wake-ups, you can leave a tip from its menu.</p>
+
+    <footer>
+      <a href="/fowl/privacy/">Privacy policy</a>
+    </footer>
+  </main>
+
+  <script>
+    const key = document.getElementById("key");
+    const owl = document.getElementById("owl");
+    const state = document.getElementById("owl-state");
+    key.addEventListener("click", () => {
+      const awake = key.getAttribute("aria-pressed") !== "true";
+      key.setAttribute("aria-pressed", String(awake));
+      owl.src = awake ? "/fowl/owl-awake.png" : "/fowl/owl-asleep.png";
+      state.textContent = awake ? "Keeping your Mac awake" : "Your Mac may sleep";
+    });
+  </script>
+</body>
+</html>
