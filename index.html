@@ -236,14 +236,16 @@
           return;
         }
         focusLeft = focusLeft > 0 ? focusLeft : 25 * 60;
+        // Count from a deadline, not from ticks: browsers slow timers in background tabs.
+        const deadline = Date.now() + focusLeft * 1000;
         keys.get("F17").classList.add("on");
-        const tick = () => say(icon("timer"), `ffocus: <strong>${clock(focusLeft)}</strong> of focus left`);
+        const tick = () => {
+          focusLeft = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+          if (focusLeft === 0) { stopFocus(); say(icon("timer"), "ffocus: time for a break"); return; }
+          say(icon("timer"), `ffocus: <strong>${clock(focusLeft)}</strong> of focus left`);
+        };
         tick();
-        focusTimer = setInterval(() => {
-          focusLeft -= 1;
-          if (focusLeft <= 0) { stopFocus(); say(icon("timer"), "ffocus: time for a break"); return; }
-          tick();
-        }, 1000);
+        focusTimer = setInterval(tick, 1000);
       },
       F18() {
         awake = !awake;
