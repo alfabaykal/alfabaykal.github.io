@@ -8,7 +8,7 @@
   <link rel="icon" href="/fstay/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/theme.js"></script>
@@ -22,7 +22,7 @@
       background: linear-gradient(#ffffff, #f1f3f5);
       box-shadow: 0 1px 0 #d4d9dd, 0 6px 0 #c3cad0, 0 10px 18px rgba(13, 58, 77, 0.18);
       color: #4a545b;
-      font: 400 1.05rem/1 "Geist", system-ui, sans-serif;
+      font: 400 1.05rem/1 "Golos Text", system-ui, sans-serif;
       display: grid; place-items: end start;
       padding: 0.9rem 1rem;
       cursor: pointer;
@@ -39,18 +39,19 @@
       font-size: 0.9375rem; color: var(--muted);
     }
     .menubar img { width: 18px; height: 18px; }
-    @media (prefers-color-scheme: dark) { .menubar img { filter: invert(1); } }
+    :root[data-theme="dark"] .menubar img { filter: invert(1); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .menubar img { filter: invert(1); } }
   </style>
 </head>
 <body>
   <main>
     <div class="topbar">
-      <a class="back title-4" href="/"><i class="ph ph-arrow-left" aria-hidden="true"></i>alfabaykal</a>
-      <div class="theme-switch" role="radiogroup" aria-label="Theme">
-        <button type="button" role="radio" data-theme-choice="auto" aria-checked="true" aria-label="Auto, match the device" title="Auto"><i class="ph ph-circle-half" aria-hidden="true"></i></button>
-        <button type="button" role="radio" data-theme-choice="light" aria-checked="false" aria-label="Light" title="Light" tabindex="-1"><i class="ph ph-sun" aria-hidden="true"></i></button>
-        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark" title="Dark" tabindex="-1"><i class="ph ph-moon" aria-hidden="true"></i></button>
-      </div>
+      <a class="back" href="/"><i class="ph ph-arrow-left" aria-hidden="true"></i>alfabaykal</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
+        <i class="ph ph-circle-half" aria-hidden="true"></i>
+        <i class="ph ph-sun" aria-hidden="true"></i>
+        <i class="ph ph-moon" aria-hidden="true"></i>
+      </button>
     </div>
 
     <div class="hero">

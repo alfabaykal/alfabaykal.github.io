@@ -1,146 +1,120 @@
-/* alfabaykal: one typeface (Geist), flat backgrounds, Baikal blue as the only accent. */
+/* Baikal ice: deep water, clear ice, winter sky. */
 :root {
-  --bg: #ffffff;
-  --surface: #f5f7f8;
-  --text: #0a0a0a;
-  --muted: #5b6570;
-  --line: #e3e7ea;
-  --link: #1f6d93;
-  --accent: #2b7aa1;
-  --on-accent: #ffffff;
-  --nav: rgba(255, 255, 255, 0.72);
-  --hero-from: #000000;
-  --hero-to: #666666;
-  color-scheme: light;
+  --water: #0d3a4d;
+  --ice: #eef5f7;
+  --sky: #2b7aa1;
+  --stone: #56646d;
+  --frost: #cfe2e9;
 
-  --s-25: 2px; --s-50: 4px; --s-75: 8px; --s-100: 12px; --s-200: 16px; --s-300: 24px;
-  --s-400: 32px; --s-500: 40px; --s-600: 48px; --s-700: 64px; --s-800: 80px; --s-900: 96px;
+  --bg: var(--ice);
+  --paper: #ffffff;
+  --text: var(--water);
+  --muted: var(--stone);
+  --line: var(--frost);
+  --link: var(--sky);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #181818;
-    --surface: #1f1f1f;
-    --text: #f2f2f2;
-    --muted: #a3a3a3;
-    --line: #313131;
+    --bg: #07212c;
+    --paper: #0d3a4d;
+    --text: #e6f0f3;
+    --muted: #93a7b0;
+    --line: #17404f;
     --link: #7cc1e0;
-    --accent: #7cc1e0;
-    --on-accent: #0a0a0a;
-    --nav: rgba(31, 31, 31, 0.72);
-    --hero-from: #ffffff;
-    --hero-to: #9b9b9b;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #181818;
-  --surface: #1f1f1f;
-  --text: #f2f2f2;
-  --muted: #a3a3a3;
-  --line: #313131;
+  --bg: #07212c;
+  --paper: #0d3a4d;
+  --text: #e6f0f3;
+  --muted: #93a7b0;
+  --line: #17404f;
   --link: #7cc1e0;
-  --accent: #7cc1e0;
-  --on-accent: #0a0a0a;
-  --nav: rgba(31, 31, 31, 0.72);
-  --hero-from: #ffffff;
-  --hero-to: #9b9b9b;
   color-scheme: dark;
 }
 
+/* Theme change: a short crossfade of the whole page (see theme.js). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--s-900); }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.5rem "Geist", system-ui, sans-serif;
+  font: 400 1.0625rem/1.6 "Golos Text", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 main {
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--s-700) var(--s-200) var(--s-800);
+  padding: 3rem 1rem 5rem;
 }
 
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 
-/* Text styles. */
-.heading-1 { font-size: 3.75rem; line-height: 3.75rem; font-weight: 600; letter-spacing: -0.03em; }
-.heading-2 { font-size: 3rem; line-height: 3rem; font-weight: 600; letter-spacing: -0.025em; }
-.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.02em; }
-.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.015em; }
-.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
-.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
-.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
-.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
-
-@media (max-width: 40rem) {
-  .heading-1 { font-size: 3rem; line-height: 3rem; }
-  .heading-2 { font-size: 2.25rem; line-height: 2.5rem; }
-  .heading-3 { font-size: 1.875rem; line-height: 2.25rem; }
+.wordmark {
+  font: 600 clamp(2.5rem, 9vw, 4.25rem)/1 "Unbounded", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
 }
 
+h2 {
+  font: 600 1.25rem/1.3 "Unbounded", system-ui, sans-serif;
+  margin: 3.5rem 0 1rem;
+}
+
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--muted); max-width: 32rem; }
 .muted { color: var(--muted); }
 
-/* App and privacy pages: plain text in the same type. */
-.wordmark { font-size: 3.75rem; line-height: 3.75rem; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 var(--s-200); }
-h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; margin: var(--s-600) 0 var(--s-200); }
-p { margin: 0 0 var(--s-200); }
-.lede { font-size: 1.25rem; line-height: 1.75rem; color: var(--muted); max-width: 32rem; }
-ol.steps { padding-left: var(--s-300); }
-ol.steps li { margin-bottom: var(--s-75); padding-left: var(--s-50); }
+ol.steps { padding-left: 1.25rem; }
+ol.steps li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
 
-/* Top bar on app and privacy pages: a way back and the theme toggle. */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-200); margin-bottom: var(--s-500); }
-.back { display: inline-flex; align-items: center; gap: var(--s-75); }
+/* Top bar: the way back (or the name) on the left, the theme button on the right. */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.back { display: inline-flex; align-items: center; gap: 0.375rem; }
 
-/* Theme switch: Auto follows the device, Light and Dark override it. */
-.theme-switch {
-  display: inline-flex; gap: var(--s-25);
-  padding: var(--s-25);
+/* Theme button: one icon for the current choice (Auto, Light or Dark); a press moves to the next. */
+.theme-toggle {
+  width: 2.5rem; height: 2.5rem;
+  display: inline-grid; place-items: center;
   border: 1px solid var(--line);
   border-radius: 9999px;
-}
-.theme-switch button {
-  width: 2rem; height: 2rem;
-  display: inline-grid; place-items: center;
-  border: 0; border-radius: 9999px;
   background: transparent;
-  color: var(--muted);
-  font-size: 1rem;
+  color: var(--text);
+  font-size: 1.125rem;
   cursor: pointer;
-  transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+  transition: background-color 200ms var(--ease), transform 200ms var(--ease);
 }
-.theme-switch button:hover { color: var(--text); }
-.theme-switch button:active { transform: scale(0.98); }
-.theme-switch button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.theme-toggle:hover { background: var(--paper); }
+.theme-toggle:active { transform: scale(0.96); }
+.theme-toggle i { grid-area: 1 / 1; opacity: 0; transform: rotate(-45deg) scale(0.7); transition: opacity 250ms var(--ease), transform 350ms var(--ease); }
+.theme-toggle[data-choice="auto"] .ph-circle-half,
+.theme-toggle[data-choice="light"] .ph-sun,
+.theme-toggle[data-choice="dark"] .ph-moon { opacity: 1; transform: none; }
 
 footer {
-  margin-top: var(--s-700);
-  padding-top: var(--s-300);
+  margin-top: 4rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch button { transition: none; }
+  .theme-toggle, .theme-toggle i { transition: none; transform: none; }
 }

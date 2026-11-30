@@ -4,178 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
-  <meta name="description" content="The Magic Keyboard with Numeric Keypad has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job. Free, no permissions.">
+  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job. Free, no permissions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alfabaykal.github.io/">
   <meta property="og:title" content="Give your F keys a job">
   <meta property="og:description" content="Small Mac apps for the F13 to F19 keys. Free, no permissions.">
   <meta property="og:image" content="https://alfabaykal.github.io/fsaver/icon.png">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/theme.js"></script>
-  <script>document.documentElement.classList.add("js")</script>
   <style>
-    main { max-width: 64rem; padding-top: var(--s-200); }
+    .name { font: 600 1.0625rem/1 "Unbounded", system-ui, sans-serif; color: var(--text); text-decoration: none; }
 
-    .skip { position: absolute; left: var(--s-200); top: -4rem; z-index: 30; padding: var(--s-75) var(--s-100); background: var(--bg); border-radius: 0.5rem; }
-    .skip:focus { top: var(--s-200); }
+    .lede { margin-bottom: 2.5rem; }
 
-    /* Floating nav, sized to its content. */
-    .nav {
-      position: sticky; top: var(--s-200); z-index: 20;
-      width: fit-content; margin: var(--s-200) auto 0;
-      display: flex; align-items: center; gap: var(--s-300);
-      padding: var(--s-50) var(--s-50) var(--s-50) var(--s-300);
-      border: 1px solid var(--line);
-      border-radius: 9999px;
-      background: var(--nav);
-      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    /* The F13 to F19 row of a Magic Keyboard: white keys on an aluminium plate. */
+    .plate {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem;
+      padding: 0.625rem;
+      border-radius: 1.125rem;
+      background: #d9dfe3;
+      box-shadow: inset 0 1px 2px rgba(13, 58, 77, 0.18);
     }
-    .nav a { color: var(--text); text-decoration: none; transition: opacity 300ms var(--ease); }
-    .nav a:hover { opacity: 0.7; }
-    .nav .logo { font-weight: 600; }
-    .nav .links { display: flex; gap: var(--s-200); }
-    .nav .links a { color: var(--muted); }
+    :root[data-theme="dark"] .plate { background: #12394a; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate { background: #12394a; } }
 
-    .hero { padding: var(--s-900) 0 0; }
-    .hero h1 {
-      max-width: 42.5rem;
-      margin: 0 0 var(--s-300);
-      background: linear-gradient(90deg, var(--hero-from), var(--hero-to));
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent;
-    }
-    .hero .sub { max-width: 42.5rem; color: var(--muted); margin: 0 0 var(--s-400); }
-
-    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-100) var(--s-300); }
-    .button {
-      display: inline-flex; align-items: center; gap: var(--s-75);
-      padding: var(--s-75) var(--s-100);
-      border-radius: 0.5rem;
-      background: var(--accent); color: var(--on-accent);
-      text-decoration: none;
-      transition: transform 300ms var(--ease), opacity 300ms var(--ease);
-    }
-    .button:hover { transform: translateY(-1px); opacity: 0.92; }
-    .button:active { transform: scale(0.98); }
-    .button i { transition: transform 300ms var(--ease); }
-    .button:hover i { transform: translateX(var(--s-25)); }
-
-    /* The F13 to F19 row of the Magic Keyboard. Taken keys link to their app. */
-    .row { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-100); margin: var(--s-700) 0 0; padding: 0; list-style: none; max-width: 40rem; }
-    .cap {
+    .key {
       aspect-ratio: 1;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: var(--s-75);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+      padding: 0.5rem 0.5625rem;
+      border: 0; border-radius: 0.625rem;
+      background: linear-gradient(#ffffff, #f1f3f5);
+      box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #b9c2c9, 0 6px 10px rgba(13, 58, 77, 0.18);
+      color: #6b767d;
+      font: 400 0.8125rem/1 "Golos Text", system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform 90ms var(--ease), box-shadow 90ms var(--ease);
+    }
+    .key b { font-weight: 600; color: var(--water); }
+    .key:active, .key.down { transform: translateY(3px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #b9c2c9, 0 2px 4px rgba(13, 58, 77, 0.18); }
+    .key.on { box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #b9c2c9, 0 6px 10px rgba(13, 58, 77, 0.18), inset 0 0 0 2px var(--sky); }
+
+    /* What the pressed key did, shown the way the app shows it in the menu bar. */
+    .readout {
+      display: flex; align-items: center; gap: 0.625rem;
+      min-height: 3rem;
+      margin: 1rem 0 0; padding: 0.625rem 0.875rem;
       border-radius: 0.75rem;
-      background: #ffffff;
-      box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #c3cad0, 0 8px 16px rgba(0, 0, 0, 0.12);
-      color: #4a545b;
-      text-decoration: none;
-      transition: transform 300ms var(--ease);
-    }
-    .cap b { font-weight: 600; color: #0a0a0a; }
-    a.cap:hover { transform: translateY(-2px); }
-    a.cap:active { transform: translateY(3px); }
-    .cap.free { background: transparent; box-shadow: none; border: 1px dashed var(--muted); opacity: 0.6; color: var(--muted); }
-    .hero .row-note { color: var(--muted); margin: var(--s-300) 0 0; }
-
-    section { padding-top: var(--s-900); }
-    .eyebrow { color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--s-100); }
-    section > h2 { margin: 0 0 var(--s-400); max-width: 42.5rem; }
-
-    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-200); list-style: none; padding: 0; margin: 0; }
-    .app {
-      position: relative;
-      display: flex; flex-direction: column; gap: var(--s-100);
-      padding: var(--s-300);
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 1rem;
-      background: var(--surface);
-      transition: transform 500ms var(--ease);
+      color: var(--muted);
+      font-size: 0.9375rem; line-height: 1.4;
     }
-    .app:hover { transform: translateY(-2px); }
-    .app:target { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .app header { display: flex; align-items: center; justify-content: space-between; }
-    .app img { width: 3rem; height: 3rem; }
-    .app .fkey { padding: var(--s-50) var(--s-75); border-radius: 0.5rem; border: 1px solid var(--line); color: var(--muted); }
-    .app h3 a { color: var(--text); text-decoration: none; }
-    .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
-    .app p { margin: 0; color: var(--muted); }
-    .app .status { margin-top: auto; padding-top: var(--s-75); color: var(--muted); display: flex; align-items: center; gap: var(--s-75); }
+    .readout i { font-size: 1.125rem; color: var(--text); flex: none; }
+    .readout img { width: 18px; height: 18px; flex: none; }
+    :root[data-theme="dark"] .readout img { filter: invert(1); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .readout img { filter: invert(1); } }
+    .readout strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-    /* Tagline: each word lights up as it crosses a line 40% from the bottom of the screen. */
-    .tagline p { max-width: 42.5rem; margin: 0; text-wrap: balance; }
-    .js .tagline .w { opacity: 0.3; transition: opacity 600ms var(--ease); }
-    .js .tagline .w.lit { opacity: 1; }
-
-    .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-400); list-style: none; padding: 0; margin: 0; counter-reset: step; }
-    .steps-list li { counter-increment: step; }
-    .steps-list li::before {
-      content: counter(step);
-      display: inline-grid; place-items: center;
-      width: 2rem; height: 2rem; margin-bottom: var(--s-200);
-      border: 1px solid var(--line); border-radius: 9999px;
-      font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: var(--muted);
+    /* F19 starts the "screen saver": the page goes dark until a click or a key. */
+    .night {
+      position: fixed; inset: 0; z-index: 10;
+      background: #000; opacity: 0; pointer-events: none;
+      transition: opacity 900ms var(--ease);
+      display: grid; place-items: center;
+      color: #6b7a82; font-size: 0.9375rem;
     }
-    .steps-list h3 { margin: 0 0 var(--s-75); }
-    .steps-list p { margin: 0; color: var(--muted); }
+    .night.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+    .night span { opacity: 0; transition: opacity 400ms var(--ease) 1200ms; }
+    .night.on span { opacity: 1; }
 
-    .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-200); list-style: none; padding: 0; margin: 0; }
-    .promises li { padding: var(--s-300); border: 1px solid var(--line); border-radius: 1rem; }
-    .promises i { font-size: 1.5rem; color: var(--accent); display: block; margin-bottom: var(--s-200); }
-    .promises h3 { margin: 0 0 var(--s-75); }
-    .promises p { margin: 0; color: var(--muted); }
-
-    .faq { max-width: 42.5rem; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
-    .faq details + details { border-top: 1px solid var(--line); }
-    .faq summary {
-      display: flex; justify-content: space-between; align-items: center; gap: var(--s-200);
-      padding: var(--s-200) var(--s-300);
-      cursor: pointer; list-style: none;
-      transition: background-color 300ms var(--ease);
+    /* Apps: one row each, like the keys they live on. */
+    .apps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .apps li {
+      display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0 1rem; align-items: start;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
     }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary:hover { background: var(--surface); }
-    .faq summary i { color: var(--muted); transition: transform 500ms var(--ease); }
-    .faq details[open] summary i { transform: rotate(45deg); }
-    .faq details p { margin: 0; padding: 0 var(--s-300) var(--s-300); color: var(--muted); }
+    .apps img { width: 3.5rem; height: 3.5rem; grid-row: span 2; }
+    .apps h3 { font: 600 1.0625rem/1.3 "Unbounded", system-ui, sans-serif; margin: 0.25rem 0 0.25rem; }
+    .apps p { grid-column: 2 / 4; margin: 0; color: var(--muted); }
+    .apps .fkey { font-size: 0.875rem; color: var(--muted); padding-top: 0.25rem; }
 
-    .final { text-align: center; padding-bottom: var(--s-200); }
-    .final h2 {
-      margin: 0 auto var(--s-200);
-      background: linear-gradient(90deg, var(--hero-from), var(--hero-to));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .final p { color: var(--muted); margin: 0 auto var(--s-400); max-width: 32rem; }
-    .final .cta { justify-content: center; }
+    .shared { padding-left: 1.25rem; margin: 0; }
+    .shared li { margin-bottom: 0.5rem; }
 
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-200) var(--s-300); margin-top: var(--s-900); }
-    footer nav { display: flex; flex-wrap: wrap; gap: var(--s-75) var(--s-300); }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 1.25rem; }
+    dd { margin: 0.25rem 0 0; color: var(--muted); }
 
-    .js .reveal { opacity: 0; transform: translateY(var(--s-400)); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
-    .js .reveal.in { opacity: 1; transform: none; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 
     @media (max-width: 30rem) {
-      .nav { gap: var(--s-200); padding-left: var(--s-200); }
-      .nav .links { gap: var(--s-100); }
-      .row { gap: var(--s-50); }
-      .cap { padding: var(--s-50); border-radius: 0.5rem; font-size: 0.625rem; line-height: 0.75rem; }
-      .hero { padding-top: var(--s-700); }
-      section { padding-top: var(--s-800); }
+      .plate { gap: 0.3125rem; padding: 0.4375rem; border-radius: 0.875rem; }
+      .key { padding: 0.3125rem 0.375rem; border-radius: 0.4375rem; font-size: 0.625rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .js .reveal { transform: none; transition: opacity 300ms linear; }
-      .js .tagline .w { opacity: 1; transition: none; }
-      .cap, .app, .button, .button i, .faq summary i { transition: none; }
+      .key, .night, .night span { transition: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -183,175 +115,95 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Which keyboard do I need?", "acceptedAnswer": { "@type": "Answer", "text": "A keyboard with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad." } },
+      { "@type": "Question", "name": "Which keyboard do I need?", "acceptedAnswer": { "@type": "Answer", "text": "One with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad." } },
       { "@type": "Question", "name": "Do the apps need Accessibility access?", "acceptedAnswer": { "@type": "Answer", "text": "No. They run in the App Store sandbox and listen only for the one key you chose, through a standard macOS hotkey." } },
-      { "@type": "Question", "name": "Can I change the key?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every app has a default key and lets you move it to any key from F13 to F19 in its menu bar menu." } },
-      { "@type": "Question", "name": "What if another app already uses my key?", "acceptedAnswer": { "@type": "Answer", "text": "The app can't use a key another app already holds. It says so at the top of its menu, and you pick another key there. Our apps never take each other's default keys." } },
-      { "@type": "Question", "name": "Are the apps really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is locked and there are no ads or accounts. Each app has an optional tip you can leave through the App Store." } },
-      { "@type": "Question", "name": "Do the apps collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. They keep their few settings on your Mac and send nothing anywhere." } },
-      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "All three are in App Store review now. Links appear here as soon as Apple approves them." } }
+      { "@type": "Question", "name": "What if another app already uses my key?", "acceptedAnswer": { "@type": "Answer", "text": "The app can't use a key another app already holds. It says so at the top of its menu, and you pick another key there." } },
+      { "@type": "Question", "name": "Are they really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is locked and there are no ads or accounts. Each app has an optional tip you can leave through the App Store." } },
+      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "All three are waiting for App Store review. Links appear here once Apple approves them." } }
     ]
   }
   </script>
 </head>
 <body>
-  <a class="skip body-6" href="#main">Skip to content</a>
-
-  <nav class="nav title-4" aria-label="Main">
-    <a class="logo" href="/" aria-current="page">alfabaykal</a>
-    <span class="links">
-      <a href="#apps">Apps</a>
-      <a href="#faq">FAQ</a>
-    </span>
-    <div class="theme-switch" role="radiogroup" aria-label="Theme">
-      <button type="button" role="radio" data-theme-choice="auto" aria-checked="true" aria-label="Auto, match the device" title="Auto"><i class="ph ph-circle-half" aria-hidden="true"></i></button>
-      <button type="button" role="radio" data-theme-choice="light" aria-checked="false" aria-label="Light" title="Light" tabindex="-1"><i class="ph ph-sun" aria-hidden="true"></i></button>
-      <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark" title="Dark" tabindex="-1"><i class="ph ph-moon" aria-hidden="true"></i></button>
-    </div>
-  </nav>
-
-  <main id="main">
-    <div class="hero">
-      <h1 class="heading-1">Give your F keys<br>a job</h1>
-      <p class="sub body-3">The Magic Keyboard with Numeric Keypad has seven keys, F13 to F19, that macOS leaves blank. Each of my small Mac apps gives one of them a single job.</p>
-      <div class="cta">
-        <a class="button button-md" href="#apps">Get the apps <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        <span class="caption-2 muted">Free. No account. No permissions to grant.</span>
-      </div>
-
-      <ul class="row caption-3" aria-label="Keys F13 to F19">
-        <li><span class="cap free" aria-label="F13, free">F13</span></li>
-        <li><span class="cap free" aria-label="F14, free">F14</span></li>
-        <li><span class="cap free" aria-label="F15, free">F15</span></li>
-        <li><span class="cap free" aria-label="F16, free">F16</span></li>
-        <li><a class="cap" href="#ffocus" aria-label="F17: ffocus"><span>F17</span><b>ffocus</b></a></li>
-        <li><a class="cap" href="#fstay" aria-label="F18: fstay"><span>F18</span><b>fstay</b></a></li>
-        <li><a class="cap" href="#fsaver" aria-label="F19: fsaver"><span>F19</span><b>fsaver</b></a></li>
-      </ul>
-      <p class="row-note caption-2">Default keys shown. Four keys are still free.</p>
+  <main>
+    <div class="topbar">
+      <a class="name" href="/" aria-current="page">alfabaykal</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
+        <i class="ph ph-circle-half" aria-hidden="true"></i>
+        <i class="ph ph-sun" aria-hidden="true"></i>
+        <i class="ph ph-moon" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <section id="apps" class="reveal" aria-labelledby="apps-title">
-      <p class="eyebrow caption-3">F keys</p>
-      <h2 id="apps-title" class="heading-3">Three keys, three jobs</h2>
-      <ul class="apps">
-        <li class="app" id="ffocus">
-          <header><img src="/ffocus/icon.png" alt="ffocus icon"><span class="fkey caption-3">F17</span></header>
-          <h3 class="heading-6"><a href="/ffocus/">ffocus</a></h3>
-          <p class="body-3">Starts 25 minutes of focus. Press again to pause, twice to stop.</p>
-          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
-        </li>
-        <li class="app" id="fstay">
-          <header><img src="/fstay/icon.png" alt="fstay icon"><span class="fkey caption-3">F18</span></header>
-          <h3 class="heading-6"><a href="/fstay/">fstay</a></h3>
-          <p class="body-3">Keeps your Mac and its display awake. The pug in the menu bar opens its eyes.</p>
-          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
-        </li>
-        <li class="app" id="fsaver">
-          <header><img src="/fsaver/icon.png" alt="fsaver icon"><span class="fkey caption-3">F19</span></header>
-          <h3 class="heading-6"><a href="/fsaver/">fsaver</a></h3>
-          <p class="body-3">Starts the screen saver. Ask for the password right after it begins, and the same key locks your Mac.</p>
-          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
-        </li>
-      </ul>
-    </section>
+    <h1 class="wordmark">Give your F&nbsp;keys a&nbsp;job</h1>
+    <p class="lede">The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. Each of my apps gives one of them a job. Try them here.</p>
 
-    <section class="tagline" aria-label="Tagline">
-      <p class="heading-2">Press a key, get one thing done. Nothing to learn, nothing to allow.</p>
-    </section>
+    <div class="plate" role="group" aria-label="Keys F13 to F19">
+      <button class="key" type="button" data-key="F13">F13</button>
+      <button class="key" type="button" data-key="F14">F14</button>
+      <button class="key" type="button" data-key="F15">F15</button>
+      <button class="key" type="button" data-key="F16">F16</button>
+      <button class="key" type="button" data-key="F17" data-app="ffocus">F17<b>ffocus</b></button>
+      <button class="key" type="button" data-key="F18" data-app="fstay">F18<b>fstay</b></button>
+      <button class="key" type="button" data-key="F19" data-app="fsaver">F19<b>fsaver</b></button>
+    </div>
+    <p class="readout" id="readout" aria-live="polite">
+      <i class="ph ph-hand-pointing" aria-hidden="true"></i>
+      <span>Press F17, F18 or F19. If your keyboard has them, the real keys work too.</span>
+    </p>
 
-    <section class="reveal" aria-labelledby="how-title">
-      <p class="eyebrow caption-3">How it works</p>
-      <h2 id="how-title" class="heading-3">Ready in under a minute</h2>
-      <ol class="steps-list">
-        <li>
-          <h3 class="title-1">Install an app</h3>
-          <p class="body-3">Get it from the Mac App Store and open it once. Its icon appears in the menu bar.</p>
-        </li>
-        <li>
-          <h3 class="title-1">Press its key</h3>
-          <p class="body-3">F17, F18 or F19 out of the box. The app does its one job right away.</p>
-        </li>
-        <li>
-          <h3 class="title-1">Move it if you like</h3>
-          <p class="body-3">Pick any key from F13 to F19 in the menu. Give each app its own key.</p>
-        </li>
-      </ol>
-    </section>
+    <h2>The apps</h2>
+    <p class="muted">All three are waiting for App Store review. Links to the store appear here once Apple approves them.</p>
+    <ul class="apps">
+      <li>
+        <img src="/ffocus/icon.png" alt="">
+        <h3><a href="/ffocus/">ffocus</a></h3>
+        <span class="fkey">F17</span>
+        <p>Starts 25 minutes of focus. Press again to pause, twice to stop.</p>
+      </li>
+      <li>
+        <img src="/fstay/icon.png" alt="">
+        <h3><a href="/fstay/">fstay</a></h3>
+        <span class="fkey">F18</span>
+        <p>Keeps your Mac and its display awake until you press it again.</p>
+      </li>
+      <li>
+        <img src="/fsaver/icon.png" alt="">
+        <h3><a href="/fsaver/">fsaver</a></h3>
+        <span class="fkey">F19</span>
+        <p>Starts the screen saver. Set macOS to ask for your password right after, and the same key locks your Mac.</p>
+      </li>
+    </ul>
 
-    <section class="reveal" aria-labelledby="promise-title">
-      <p class="eyebrow caption-3">Every app</p>
-      <h2 id="promise-title" class="heading-3">Nothing to lose by trying</h2>
-      <ul class="promises">
-        <li>
-          <i class="ph ph-gift" aria-hidden="true"></i>
-          <h3 class="title-1">Free for good</h3>
-          <p class="body-3">No ads, no account, nothing locked. A tip inside the app is optional.</p>
-        </li>
-        <li>
-          <i class="ph ph-shield-check" aria-hidden="true"></i>
-          <h3 class="title-1">No permissions</h3>
-          <p class="body-3">The apps run in the App Store sandbox and never ask for Accessibility or Input Monitoring.</p>
-        </li>
-        <li>
-          <i class="ph ph-eye-slash" aria-hidden="true"></i>
-          <h3 class="title-1">No data collected</h3>
-          <p class="body-3">Settings stay on your Mac. Nothing is sent anywhere.</p>
-        </li>
-      </ul>
-    </section>
+    <h2>What they share</h2>
+    <ul class="shared">
+      <li>Free, with no ads and no account. A tip in the app is optional.</li>
+      <li>No permissions to grant: they run in the App Store sandbox and never ask for Accessibility.</li>
+      <li>Nothing collected. Settings stay on your Mac.</li>
+      <li>The keys above are defaults. Each app lets you move it to any key from F13 to F19.</li>
+    </ul>
 
-    <section id="faq" class="reveal" aria-labelledby="faq-title">
-      <p class="eyebrow caption-3">Questions</p>
-      <h2 id="faq-title" class="heading-3">Before you install</h2>
-      <div class="faq">
-        <details>
-          <summary class="title-3">Which keyboard do I need? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">A keyboard with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad.</p>
-        </details>
-        <details>
-          <summary class="title-3">Do the apps need Accessibility access? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">No. They run in the App Store sandbox and listen only for the one key you chose, through a standard macOS hotkey.</p>
-        </details>
-        <details>
-          <summary class="title-3">Can I change the key? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">Yes. Every app has a default key and lets you move it to any key from F13 to F19 in its menu bar menu.</p>
-        </details>
-        <details>
-          <summary class="title-3">What if another app already uses my key? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">The app can't use a key another app already holds. It says so at the top of its menu, and you pick another key there. Our apps never take each other's default keys.</p>
-        </details>
-        <details>
-          <summary class="title-3">Are the apps really free? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">Yes. Nothing is locked and there are no ads or accounts. Each app has an optional tip you can leave through the App Store.</p>
-        </details>
-        <details>
-          <summary class="title-3">Do the apps collect any data? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">No. They keep their few settings on your Mac and send nothing anywhere.</p>
-        </details>
-        <details>
-          <summary class="title-3">When can I download them? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <p class="body-3">All three are in App Store review now. Links appear here as soon as Apple approves them.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="final reveal" aria-labelledby="final-title">
-      <h2 id="final-title" class="heading-2">Give your F keys<br>a job</h2>
-      <p class="body-3">Three apps, three keys, four more keys waiting.</p>
-      <div class="cta">
-        <a class="button button-md" href="#apps">Get the apps <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-      </div>
-    </section>
+    <h2>Questions</h2>
+    <dl>
+      <dt>Which keyboard do I need?</dt>
+      <dd>One with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad.</dd>
+      <dt>Do the apps need Accessibility access?</dt>
+      <dd>No. They listen only for the one key you chose, through a standard macOS hotkey.</dd>
+      <dt>What if another app already uses my key?</dt>
+      <dd>The app can't use a key another app already holds. It says so at the top of its menu, and you pick another key there.</dd>
+      <dt>Are they really free?</dt>
+      <dd>Yes. Nothing is locked. If an app earns it, you can leave a tip through the App Store.</dd>
+      <dt>Found a bug or have an idea for F13 to F16?</dt>
+      <dd><a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</dd>
+    </dl>
 
     <footer>
-      <nav class="caption-2" aria-label="Links">
+      <nav aria-label="Links">
         <a href="https://github.com/alfabaykal">GitHub</a>
-        <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Report a bug</a>
         <a href="https://ko-fi.com/alfabaykal">Support me on Ko-fi</a>
       </nav>
-      <nav class="caption-2" aria-label="Privacy policies">
-        Privacy:
+      <nav aria-label="Privacy policies">
+        <span>Privacy:</span>
         <a href="/ffocus/privacy/">ffocus</a>
         <a href="/fstay/privacy/">fstay</a>
         <a href="/fsaver/privacy/">fsaver</a>
@@ -359,35 +211,77 @@
     </footer>
   </main>
 
+  <div class="night" id="night" role="button" tabindex="-1" aria-label="Wake up"><span>Click or press a key to wake up</span></div>
+
   <script>
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const readout = document.getElementById("readout");
+    const night = document.getElementById("night");
+    const keys = new Map([...document.querySelectorAll(".key")].map(key => [key.dataset.key, key]));
+    let focusTimer = null;
+    let focusLeft = 0;
+    let awake = false;
 
-    // Split the tagline into words so each can light up on its own.
-    const tagline = document.querySelector(".tagline p");
-    tagline.innerHTML = tagline.textContent.trim().split(/\s+/)
-      .map(word => `<span class="w">${word}</span>`).join(" ");
+    const say = (icon, html) => { readout.innerHTML = `${icon}<span>${html}</span>`; };
+    const icon = name => `<i class="ph ph-${name}" aria-hidden="true"></i>`;
+    const pug = state => `<img src="/fstay/pug-${state}.png" alt="">`;
+    const clock = seconds => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
-    const showAll = () => {
-      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-      document.querySelectorAll(".tagline .w").forEach(el => el.classList.add("lit"));
+    const stopFocus = () => { clearInterval(focusTimer); focusTimer = null; keys.get("F17").classList.remove("on"); };
+
+    const actions = {
+      F17() {
+        if (focusTimer) {
+          stopFocus();
+          say(icon("timer"), "ffocus paused. In the app, press twice to stop.");
+          return;
+        }
+        focusLeft = focusLeft > 0 ? focusLeft : 25 * 60;
+        keys.get("F17").classList.add("on");
+        const tick = () => say(icon("timer"), `ffocus: <strong>${clock(focusLeft)}</strong> of focus left`);
+        tick();
+        focusTimer = setInterval(() => {
+          focusLeft -= 1;
+          if (focusLeft <= 0) { stopFocus(); say(icon("timer"), "ffocus: time for a break"); return; }
+          tick();
+        }, 1000);
+      },
+      F18() {
+        awake = !awake;
+        keys.get("F18").classList.toggle("on", awake);
+        say(pug(awake ? "awake" : "asleep"), awake
+          ? "fstay: the pug is awake, and so is your Mac"
+          : "fstay: the pug is asleep. Your Mac may sleep again");
+      },
+      F19() {
+        night.classList.add("on");
+        night.focus();
+        say(icon("moon"), "fsaver started the screen saver");
+      },
     };
 
-    if (still || !("IntersectionObserver" in window)) {
-      showAll();
-    } else {
-      const once = (selector, done, options) => {
-        const observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add(done);
-            observer.unobserve(entry.target);
-          }
-        }, options);
-        document.querySelectorAll(selector).forEach(el => observer.observe(el));
-      };
-      once(".reveal", "in", { threshold: 0.1 });
-      once(".tagline .w", "lit", { rootMargin: "0px 0px -40% 0px" });
-    }
+    const free = key => say(icon("plus-circle"), `${key} is free. The next app will take it.`);
+
+    const press = name => {
+      if (!keys.has(name)) return;
+      (actions[name] || (() => free(name)))();
+    };
+
+    keys.forEach((key, name) => key.addEventListener("click", () => press(name)));
+
+    // The real F13 to F19 keys, where the keyboard has them and macOS lets the browser see them.
+    document.addEventListener("keydown", event => {
+      if (night.classList.contains("on")) return;
+      const key = keys.get(event.key);
+      if (!key || event.repeat) return;
+      event.preventDefault();
+      key.classList.add("down");
+      press(event.key);
+    });
+    document.addEventListener("keyup", event => keys.get(event.key)?.classList.remove("down"));
+
+    const wake = () => { night.classList.remove("on"); keys.get("F19").focus(); };
+    night.addEventListener("click", wake);
+    night.addEventListener("keydown", event => { event.preventDefault(); wake(); });
   </script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/theme.js"></script>
@@ -16,12 +16,12 @@
 <body>
   <main>
     <div class="topbar">
-      <a class="back title-4" href="/ffocus/"><i class="ph ph-arrow-left" aria-hidden="true"></i>ffocus</a>
-      <div class="theme-switch" role="radiogroup" aria-label="Theme">
-        <button type="button" role="radio" data-theme-choice="auto" aria-checked="true" aria-label="Auto, match the device" title="Auto"><i class="ph ph-circle-half" aria-hidden="true"></i></button>
-        <button type="button" role="radio" data-theme-choice="light" aria-checked="false" aria-label="Light" title="Light" tabindex="-1"><i class="ph ph-sun" aria-hidden="true"></i></button>
-        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark" title="Dark" tabindex="-1"><i class="ph ph-moon" aria-hidden="true"></i></button>
-      </div>
+      <a class="back" href="/ffocus/"><i class="ph ph-arrow-left" aria-hidden="true"></i>ffocus</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
+        <i class="ph ph-circle-half" aria-hidden="true"></i>
+        <i class="ph ph-sun" aria-hidden="true"></i>
+        <i class="ph ph-moon" aria-hidden="true"></i>
+      </button>
     </div>
     <h1 class="wordmark">Privacy</h1>
     <p class="muted">Last updated November 30, 2026</p>
