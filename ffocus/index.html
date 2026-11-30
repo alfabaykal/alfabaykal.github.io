@@ -8,15 +8,17 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
   <style>
     .hero { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
     .key {
       width: 7rem; height: 7rem; border: 0; border-radius: 1.1rem;
       background: linear-gradient(#ffffff, #f1f3f5);
       box-shadow: 0 1px 0 #d4d9dd, 0 6px 0 #c3cad0, 0 10px 18px rgba(13, 58, 77, 0.18);
-      color: #4a545b; font: 400 1.05rem/1 "Golos Text", system-ui, sans-serif;
+      color: #4a545b; font: 400 1.05rem/1 "Geist", system-ui, sans-serif;
       display: grid; place-items: end start; padding: 0.9rem 1rem; cursor: pointer;
       transition: transform 80ms ease, box-shadow 80ms ease;
     }
@@ -34,7 +36,7 @@
     .focus.on svg { opacity: 1; }
     .focus .arc { stroke-dasharray: 490; stroke-dashoffset: 490; }
     .focus.on .arc { stroke-dashoffset: 0; transition: stroke-dashoffset 650ms cubic-bezier(.65, 0, .35, 1) 150ms; }
-    .focus text { font: 600 32px "Golos Text", system-ui, sans-serif; fill: #f4f7f8; opacity: 0; }
+    .focus text { font: 600 32px "Geist", system-ui, sans-serif; fill: #f4f7f8; opacity: 0; }
     .focus.on text { opacity: 1; transition: opacity 400ms ease 760ms; }
     @media (prefers-reduced-motion: reduce) {
       .focus, .focus svg, .focus .arc, .focus text { transition: none !important; }
@@ -43,7 +45,13 @@
 </head>
 <body>
   <main>
-    <a class="back" href="/">alfabaykal</a>
+    <div class="topbar">
+      <a class="back title-4" href="/"><i class="ph ph-arrow-left" aria-hidden="true"></i>alfabaykal</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <i class="ph ph-sun" aria-hidden="true"></i>
+        <i class="ph ph-moon" aria-hidden="true"></i>
+      </button>
+    </div>
 
     <div class="hero">
       <div>

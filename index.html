@@ -4,130 +4,222 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
-  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job.">
+  <meta name="description" content="The Magic Keyboard with Numeric Keypad has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job. Free, no permissions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alfabaykal.github.io/">
   <meta property="og:title" content="Give your F keys a job">
-  <meta property="og:description" content="Small Mac apps for the F13 to F19 keys of the full-size Magic Keyboard.">
+  <meta property="og:description" content="Small Mac apps for the F13 to F19 keys. Free, no permissions.">
   <meta property="og:image" content="https://alfabaykal.github.io/fsaver/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
   <script>document.documentElement.classList.add("js")</script>
   <style>
-    main { max-width: 56rem; padding-top: 2rem; }
+    main { max-width: 64rem; padding-top: var(--s-200); }
 
-    .skip { position: absolute; left: 1rem; top: -4rem; }
-    .skip:focus { top: 1rem; }
+    .skip { position: absolute; left: var(--s-200); top: -4rem; z-index: 30; padding: var(--s-75) var(--s-100); background: var(--bg); border-radius: 0.5rem; }
+    .skip:focus { top: var(--s-200); }
 
-    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 5rem; }
-    .top .name { font: 600 1.125rem/1.75rem "Unbounded", system-ui, sans-serif; color: var(--text); text-decoration: none; }
-    .top nav a { margin-left: 1.5rem; font-size: 0.875rem; }
-
-    .hero h1 {
-      font: 600 clamp(2.25rem, 7vw, 3.75rem)/1.05 "Unbounded", system-ui, sans-serif;
-      letter-spacing: -0.03em;
-      max-width: 42.5rem;
-      margin: 0 0 1.5rem;
-      text-wrap: balance;
+    /* Floating nav, sized to its content. */
+    .nav {
+      position: sticky; top: var(--s-200); z-index: 20;
+      width: fit-content; margin: var(--s-200) auto 0;
+      display: flex; align-items: center; gap: var(--s-300);
+      padding: var(--s-50) var(--s-50) var(--s-50) var(--s-300);
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      background: var(--nav);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     }
-    .hero p { max-width: 42.5rem; font-size: 1.125rem; line-height: 1.75rem; color: var(--muted); text-wrap: pretty; margin: 0; }
+    .nav a { color: var(--text); text-decoration: none; transition: opacity 300ms var(--ease); }
+    .nav a:hover { opacity: 0.7; }
+    .nav .logo { font-weight: 600; }
+    .nav .links { display: flex; gap: var(--s-200); }
+    .nav .links a { color: var(--muted); }
+    .nav .theme-toggle { width: 2.25rem; height: 2.25rem; font-size: 1.125rem; }
+
+    .hero { padding: var(--s-900) 0 0; }
+    .hero h1 {
+      max-width: 42.5rem;
+      margin: 0 0 var(--s-300);
+      background: linear-gradient(90deg, var(--hero-from), var(--hero-to));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .hero .sub { max-width: 42.5rem; color: var(--muted); margin: 0 0 var(--s-400); }
+
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-100) var(--s-300); }
+    .button {
+      display: inline-flex; align-items: center; gap: var(--s-75);
+      padding: var(--s-75) var(--s-100);
+      border-radius: 0.5rem;
+      background: var(--accent); color: var(--on-accent);
+      text-decoration: none;
+      transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+    }
+    .button:hover { transform: translateY(-1px); opacity: 0.92; }
+    .button:active { transform: scale(0.98); }
+    .button i { transition: transform 300ms var(--ease); }
+    .button:hover i { transform: translateX(var(--s-25)); }
 
     /* The F13 to F19 row of the Magic Keyboard. Taken keys link to their app. */
-    .row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem; margin: 4rem 0 0; padding: 0; list-style: none; max-width: 40rem; }
+    .row { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-100); margin: var(--s-700) 0 0; padding: 0; list-style: none; max-width: 40rem; }
     .cap {
       aspect-ratio: 1;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 0.5rem;
+      padding: var(--s-75);
       border-radius: 0.75rem;
       background: #ffffff;
-      box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #c3cad0, 0 8px 16px rgba(13, 58, 77, 0.16);
+      box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #c3cad0, 0 8px 16px rgba(0, 0, 0, 0.12);
       color: #4a545b;
-      font-size: 0.75rem; line-height: 1rem;
       text-decoration: none;
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 300ms var(--ease);
     }
-    .cap b { font-weight: 600; color: #0d3a4d; }
+    .cap b { font-weight: 600; color: #0a0a0a; }
     a.cap:hover { transform: translateY(-2px); }
-    a.cap:active { transform: translateY(3px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 3px 6px rgba(13, 58, 77, 0.16); }
-    .cap.free { background: transparent; box-shadow: none; border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); color: var(--muted); }
-    .hero .row-note { font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); margin: 1.5rem 0 0; }
+    a.cap:active { transform: translateY(3px); }
+    .cap.free { background: transparent; box-shadow: none; border: 1px dashed var(--muted); opacity: 0.6; color: var(--muted); }
+    .hero .row-note { color: var(--muted); margin: var(--s-300) 0 0; }
 
-    section { margin-top: 6rem; }
-    .eyebrow { font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; }
-    section h2 { margin: 0 0 2rem; font-size: 1.875rem; line-height: 2.25rem; }
+    section { padding-top: var(--s-900); }
+    .eyebrow { color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--s-100); }
+    section > h2 { margin: 0 0 var(--s-400); max-width: 42.5rem; }
 
-    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-200); list-style: none; padding: 0; margin: 0; }
     .app {
       position: relative;
-      display: flex; flex-direction: column; gap: 0.75rem;
-      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: var(--s-100);
+      padding: var(--s-300);
       border: 1px solid var(--line);
       border-radius: 1rem;
-      background: var(--paper);
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--surface);
+      transition: transform 500ms var(--ease);
     }
-    .app:hover { transform: translateY(-2px); border-color: var(--link); }
-    .app:target { border-color: var(--link); }
+    .app:hover { transform: translateY(-2px); }
+    .app:target { outline: 2px solid var(--accent); outline-offset: 2px; }
     .app header { display: flex; align-items: center; justify-content: space-between; }
     .app img { width: 3rem; height: 3rem; }
-    .app .fkey { font-size: 0.75rem; line-height: 1rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 0.5rem; border: 1px solid var(--line); color: var(--muted); }
-    .app h3 { margin: 0; font: 600 1.25rem/1.75rem "Unbounded", system-ui, sans-serif; }
+    .app .fkey { padding: var(--s-50) var(--s-75); border-radius: 0.5rem; border: 1px solid var(--line); color: var(--muted); }
     .app h3 a { color: var(--text); text-decoration: none; }
     .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
-    .app p { margin: 0; font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
-    .app .status { margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; }
+    .app p { margin: 0; color: var(--muted); }
+    .app .status { margin-top: auto; padding-top: var(--s-75); color: var(--muted); display: flex; align-items: center; gap: var(--s-75); }
 
-    /* Tagline: each word lights up as it reaches the middle of the screen. */
-    .tagline p {
-      font: 600 clamp(1.875rem, 5vw, 3rem)/1.15 "Unbounded", system-ui, sans-serif;
-      letter-spacing: -0.02em;
-      max-width: 42.5rem;
-      margin: 0;
-      text-wrap: balance;
+    /* Tagline: each word lights up as it crosses a line 40% from the bottom of the screen. */
+    .tagline p { max-width: 42.5rem; margin: 0; text-wrap: balance; }
+    .js .tagline .w { opacity: 0.3; transition: opacity 600ms var(--ease); }
+    .js .tagline .w.lit { opacity: 1; }
+
+    .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-400); list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .steps-list li { counter-increment: step; }
+    .steps-list li::before {
+      content: counter(step);
+      display: inline-grid; place-items: center;
+      width: 2rem; height: 2rem; margin-bottom: var(--s-200);
+      border: 1px solid var(--line); border-radius: 9999px;
+      font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: var(--muted);
     }
-    .tagline .w { opacity: 0.3; transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .tagline .w.lit { opacity: 1; }
+    .steps-list h3 { margin: 0 0 var(--s-75); }
+    .steps-list p { margin: 0; color: var(--muted); }
 
-    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 0; }
-    .rules h3 { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-    .rules p { margin: 0; font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+    .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-200); list-style: none; padding: 0; margin: 0; }
+    .promises li { padding: var(--s-300); border: 1px solid var(--line); border-radius: 1rem; }
+    .promises i { font-size: 1.5rem; color: var(--accent); display: block; margin-bottom: var(--s-200); }
+    .promises h3 { margin: 0 0 var(--s-75); }
+    .promises p { margin: 0; color: var(--muted); }
 
-    .js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq { max-width: 42.5rem; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+    .faq details + details { border-top: 1px solid var(--line); }
+    .faq summary {
+      display: flex; justify-content: space-between; align-items: center; gap: var(--s-200);
+      padding: var(--s-200) var(--s-300);
+      cursor: pointer; list-style: none;
+      transition: background-color 300ms var(--ease);
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:hover { background: var(--surface); }
+    .faq summary i { color: var(--muted); transition: transform 500ms var(--ease); }
+    .faq details[open] summary i { transform: rotate(45deg); }
+    .faq details p { margin: 0; padding: 0 var(--s-300) var(--s-300); color: var(--muted); }
+
+    .final { text-align: center; padding-bottom: var(--s-200); }
+    .final h2 {
+      margin: 0 auto var(--s-200);
+      background: linear-gradient(90deg, var(--hero-from), var(--hero-to));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .final p { color: var(--muted); margin: 0 auto var(--s-400); max-width: 32rem; }
+    .final .cta { justify-content: center; }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-200) var(--s-300); margin-top: var(--s-900); }
+    footer nav { display: flex; flex-wrap: wrap; gap: var(--s-75) var(--s-300); }
+
+    .js .reveal { opacity: 0; transform: translateY(var(--s-400)); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
     .js .reveal.in { opacity: 1; transform: none; }
 
-    footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 6rem; }
-
     @media (max-width: 30rem) {
-      .row { gap: 0.375rem; }
-      .cap { padding: 0.25rem 0.375rem; border-radius: 0.5rem; font-size: 0.625rem; }
-      .top { margin-bottom: 3rem; }
-      .top nav a { margin-left: 1rem; }
+      .nav { gap: var(--s-200); padding-left: var(--s-200); }
+      .nav .links { gap: var(--s-100); }
+      .row { gap: var(--s-50); }
+      .cap { padding: var(--s-50); border-radius: 0.5rem; font-size: 0.625rem; line-height: 0.75rem; }
+      .hero { padding-top: var(--s-700); }
+      section { padding-top: var(--s-800); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .tagline .w { opacity: 1; transition: none; }
-      .cap, .app { transition: none; }
+      .js .reveal { transform: none; transition: opacity 300ms linear; }
+      .js .tagline .w { opacity: 1; transition: none; }
+      .cap, .app, .button, .button i, .faq summary i { transition: none; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Which keyboard do I need?", "acceptedAnswer": { "@type": "Answer", "text": "A keyboard with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad." } },
+      { "@type": "Question", "name": "Do the apps need Accessibility access?", "acceptedAnswer": { "@type": "Answer", "text": "No. They run in the App Store sandbox and listen only for the one key you chose, through a standard macOS hotkey." } },
+      { "@type": "Question", "name": "Can I change the key?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every app has a default key and lets you move it to any key from F13 to F19 in its menu bar menu." } },
+      { "@type": "Question", "name": "What if another app already uses my key?", "acceptedAnswer": { "@type": "Answer", "text": "The app's menu says the key is taken. Pick another key there." } },
+      { "@type": "Question", "name": "Are the apps really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is locked and there are no ads or accounts. Each app has an optional tip you can leave through the App Store." } },
+      { "@type": "Question", "name": "Do the apps collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. They keep their few settings on your Mac and send nothing anywhere." } },
+      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "All three are in App Store review now. Links appear here as soon as Apple approves them." } }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#apps">Skip to the apps</a>
-  <main>
-    <div class="top">
-      <a class="name" href="/" aria-current="page">alfabaykal</a>
-      <nav aria-label="Main">
-        <a href="#apps">Apps</a>
-        <a href="https://ko-fi.com/alfabaykal">Ko-fi</a>
-      </nav>
-    </div>
+  <a class="skip body-6" href="#main">Skip to content</a>
 
+  <nav class="nav title-4" aria-label="Main">
+    <a class="logo" href="/" aria-current="page">alfabaykal</a>
+    <span class="links">
+      <a href="#apps">Apps</a>
+      <a href="#faq">FAQ</a>
+    </span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+      <i class="ph ph-sun" aria-hidden="true"></i>
+      <i class="ph ph-moon" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <main id="main">
     <div class="hero">
-      <h1>Give your F keys<br>a job</h1>
-      <p>The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. I make small Mac apps that each put one of them to work. One key, one job, nothing to set up.</p>
+      <h1 class="heading-1">Give your F keys<br>a job</h1>
+      <p class="sub body-3">The Magic Keyboard with Numeric Keypad has seven keys, F13 to F19, that macOS leaves blank. Each of my small Mac apps gives one of them a single job.</p>
+      <div class="cta">
+        <a class="button button-md" href="#apps">Get the apps <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <span class="caption-2 muted">Free. No account. No permissions to grant.</span>
+      </div>
 
-      <ul class="row" aria-label="F13 to F19">
+      <ul class="row caption-3" aria-label="Keys F13 to F19">
         <li><span class="cap free" aria-label="F13, free">F13</span></li>
         <li><span class="cap free" aria-label="F14, free">F14</span></li>
         <li><span class="cap free" aria-label="F15, free">F15</span></li>
@@ -136,61 +228,134 @@
         <li><a class="cap" href="#fstay" aria-label="F18: fstay"><span>F18</span><b>fstay</b></a></li>
         <li><a class="cap" href="#fsaver" aria-label="F19: fsaver"><span>F19</span><b>fsaver</b></a></li>
       </ul>
-      <p class="row-note">Default keys shown. Every app lets you move it to any key in the row.</p>
+      <p class="row-note caption-2">Default keys shown. Four keys are still free.</p>
     </div>
 
-    <section id="apps" class="reveal">
-      <p class="eyebrow">F keys</p>
-      <h2>Three keys taken</h2>
+    <section id="apps" class="reveal" aria-labelledby="apps-title">
+      <p class="eyebrow caption-3">F keys</p>
+      <h2 id="apps-title" class="heading-3">Three keys, three jobs</h2>
       <ul class="apps">
         <li class="app" id="ffocus">
-          <header><img src="/ffocus/icon.png" alt=""><span class="fkey">F17</span></header>
-          <h3><a href="/ffocus/">ffocus</a></h3>
-          <p>Starts 25 minutes of focus. Press again to pause, twice to stop.</p>
-          <span class="status muted">Coming to the Mac App Store</span>
+          <header><img src="/ffocus/icon.png" alt="ffocus icon"><span class="fkey caption-3">F17</span></header>
+          <h3 class="heading-6"><a href="/ffocus/">ffocus</a></h3>
+          <p class="body-3">Starts 25 minutes of focus. Press again to pause, twice to stop.</p>
+          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
         </li>
         <li class="app" id="fstay">
-          <header><img src="/fstay/icon.png" alt=""><span class="fkey">F18</span></header>
-          <h3><a href="/fstay/">fstay</a></h3>
-          <p>Keeps your Mac and its display awake. The pug in the menu bar opens its eyes.</p>
-          <span class="status muted">Coming to the Mac App Store</span>
+          <header><img src="/fstay/icon.png" alt="fstay icon"><span class="fkey caption-3">F18</span></header>
+          <h3 class="heading-6"><a href="/fstay/">fstay</a></h3>
+          <p class="body-3">Keeps your Mac and its display awake. The pug in the menu bar opens its eyes.</p>
+          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
         </li>
         <li class="app" id="fsaver">
-          <header><img src="/fsaver/icon.png" alt=""><span class="fkey">F19</span></header>
-          <h3><a href="/fsaver/">fsaver</a></h3>
-          <p>Starts the screen saver. Set macOS to ask for your password right away, and the same key locks your Mac.</p>
-          <span class="status muted">Coming to the Mac App Store</span>
+          <header><img src="/fsaver/icon.png" alt="fsaver icon"><span class="fkey caption-3">F19</span></header>
+          <h3 class="heading-6"><a href="/fsaver/">fsaver</a></h3>
+          <p class="body-3">Starts the screen saver. Ask for the password right after it begins, and the same key locks your Mac.</p>
+          <span class="status caption-2"><i class="ph ph-hourglass-medium" aria-hidden="true"></i>In App Store review</span>
         </li>
       </ul>
     </section>
 
     <section class="tagline" aria-label="Tagline">
-      <p>Press a key, get one thing done. Nothing to learn, nothing to allow.</p>
+      <p class="heading-2">Press a key, get one thing done. Nothing to learn, nothing to allow.</p>
     </section>
 
-    <section class="reveal">
-      <p class="eyebrow">Every app</p>
-      <h2>Same three rules</h2>
-      <ul class="rules">
+    <section class="reveal" aria-labelledby="how-title">
+      <p class="eyebrow caption-3">How it works</p>
+      <h2 id="how-title" class="heading-3">Ready in under a minute</h2>
+      <ol class="steps-list">
         <li>
-          <h3>No permissions</h3>
-          <p>The apps run in the App Store sandbox and never ask for Accessibility or Input Monitoring.</p>
+          <h3 class="title-1">Install an app</h3>
+          <p class="body-3">Get it from the Mac App Store and open it once. Its icon appears in the menu bar.</p>
         </li>
         <li>
-          <h3>Any key you like</h3>
-          <p>Each app picks a default key. Move it to any of F13 to F19 from its menu.</p>
+          <h3 class="title-1">Press its key</h3>
+          <p class="body-3">F17, F18 or F19 out of the box. The app does its one job right away.</p>
         </li>
         <li>
-          <h3>Free</h3>
-          <p>No ads, no account, nothing locked. You can leave a tip inside the app if it earns one.</p>
+          <h3 class="title-1">Move it if you like</h3>
+          <p class="body-3">Pick any key from F13 to F19 in the menu. Give each app its own key.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="reveal" aria-labelledby="promise-title">
+      <p class="eyebrow caption-3">Every app</p>
+      <h2 id="promise-title" class="heading-3">Nothing to lose by trying</h2>
+      <ul class="promises">
+        <li>
+          <i class="ph ph-gift" aria-hidden="true"></i>
+          <h3 class="title-1">Free for good</h3>
+          <p class="body-3">No ads, no account, nothing locked. A tip inside the app is optional.</p>
+        </li>
+        <li>
+          <i class="ph ph-shield-check" aria-hidden="true"></i>
+          <h3 class="title-1">No permissions</h3>
+          <p class="body-3">The apps run in the App Store sandbox and never ask for Accessibility or Input Monitoring.</p>
+        </li>
+        <li>
+          <i class="ph ph-eye-slash" aria-hidden="true"></i>
+          <h3 class="title-1">No data collected</h3>
+          <p class="body-3">Settings stay on your Mac. Nothing is sent anywhere.</p>
         </li>
       </ul>
     </section>
 
-    <footer class="muted">
-      <a href="https://github.com/alfabaykal">GitHub</a>
-      <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Report a bug</a>
-      <a href="https://ko-fi.com/alfabaykal">Support me on Ko-fi</a>
+    <section id="faq" class="reveal" aria-labelledby="faq-title">
+      <p class="eyebrow caption-3">Questions</p>
+      <h2 id="faq-title" class="heading-3">Before you install</h2>
+      <div class="faq">
+        <details>
+          <summary class="title-3">Which keyboard do I need? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">A keyboard with F13 to F19 keys, such as the Apple Magic Keyboard with Numeric Keypad.</p>
+        </details>
+        <details>
+          <summary class="title-3">Do the apps need Accessibility access? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">No. They run in the App Store sandbox and listen only for the one key you chose, through a standard macOS hotkey.</p>
+        </details>
+        <details>
+          <summary class="title-3">Can I change the key? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">Yes. Every app has a default key and lets you move it to any key from F13 to F19 in its menu bar menu.</p>
+        </details>
+        <details>
+          <summary class="title-3">What if another app already uses my key? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">The app's menu says the key is taken. Pick another key there.</p>
+        </details>
+        <details>
+          <summary class="title-3">Are the apps really free? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">Yes. Nothing is locked and there are no ads or accounts. Each app has an optional tip you can leave through the App Store.</p>
+        </details>
+        <details>
+          <summary class="title-3">Do the apps collect any data? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">No. They keep their few settings on your Mac and send nothing anywhere.</p>
+        </details>
+        <details>
+          <summary class="title-3">When can I download them? <i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">All three are in App Store review now. Links appear here as soon as Apple approves them.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final reveal" aria-labelledby="final-title">
+      <h2 id="final-title" class="heading-2">Give your F keys<br>a job</h2>
+      <p class="body-3">Three apps, three keys, four more keys waiting.</p>
+      <div class="cta">
+        <a class="button button-md" href="#apps">Get the apps <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <nav class="caption-2" aria-label="Links">
+        <a href="https://github.com/alfabaykal">GitHub</a>
+        <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Report a bug</a>
+        <a href="https://ko-fi.com/alfabaykal">Support me on Ko-fi</a>
+      </nav>
+      <nav class="caption-2" aria-label="Privacy policies">
+        Privacy:
+        <a href="/ffocus/privacy/">ffocus</a>
+        <a href="/fstay/privacy/">fstay</a>
+        <a href="/fsaver/privacy/">fsaver</a>
+      </nav>
     </footer>
   </main>
 
@@ -202,23 +367,26 @@
     tagline.innerHTML = tagline.textContent.trim().split(/\s+/)
       .map(word => `<span class="w">${word}</span>`).join(" ");
 
-    if (!still && "IntersectionObserver" in window) {
-      const once = (selector, options) => {
+    const showAll = () => {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+      document.querySelectorAll(".tagline .w").forEach(el => el.classList.add("lit"));
+    };
+
+    if (still || !("IntersectionObserver" in window)) {
+      showAll();
+    } else {
+      const once = (selector, done, options) => {
         const observer = new IntersectionObserver(entries => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            entry.target.classList.add(entry.target.classList.contains("w") ? "lit" : "in");
+            entry.target.classList.add(done);
             observer.unobserve(entry.target);
           }
         }, options);
         document.querySelectorAll(selector).forEach(el => observer.observe(el));
       };
-      once(".reveal", { threshold: 0.15 });
-      // A word lights up when it crosses a line 40% from the bottom of the screen.
-      once(".tagline .w", { rootMargin: "0px 0px -40% 0px" });
-    } else {
-      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-      document.querySelectorAll(".tagline .w").forEach(el => el.classList.add("lit"));
+      once(".reveal", "in", { threshold: 0.1 });
+      once(".tagline .w", "lit", { rootMargin: "0px 0px -40% 0px" });
     }
   </script>
 </body>
