@@ -3,48 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>alfabaykal</title>
-  <meta name="description" content="Small apps and tools by alfabaykal.">
+  <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
+  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job.">
+  <meta property="og:title" content="Give your F keys a job">
+  <meta property="og:description" content="Small Mac apps for the F13 to F19 keys of the full-size Magic Keyboard.">
+  <meta property="og:image" content="https://alfabaykal.github.io/fsaver/icon.png">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    main { max-width: 56rem; padding-top: 2rem; }
+
+    .skip { position: absolute; left: 1rem; top: -4rem; }
+    .skip:focus { top: 1rem; }
+
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 5rem; }
+    .top .name { font: 600 1.125rem/1.75rem "Unbounded", system-ui, sans-serif; color: var(--text); text-decoration: none; }
+    .top nav a { margin-left: 1.5rem; font-size: 0.875rem; }
+
+    .hero h1 {
+      font: 600 clamp(2.25rem, 7vw, 3.75rem)/1.05 "Unbounded", system-ui, sans-serif;
+      letter-spacing: -0.03em;
+      max-width: 42.5rem;
+      margin: 0 0 1.5rem;
+      text-wrap: balance;
+    }
+    .hero p { max-width: 42.5rem; font-size: 1.125rem; line-height: 1.75rem; color: var(--muted); text-wrap: pretty; margin: 0; }
+
+    /* The F13 to F19 row of the Magic Keyboard. Taken keys link to their app. */
+    .row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem; margin: 4rem 0 0; padding: 0; list-style: none; max-width: 40rem; }
+    .cap {
+      aspect-ratio: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 0.5rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      box-shadow: 0 1px 0 #d4d9dd, 0 4px 0 #c3cad0, 0 8px 16px rgba(13, 58, 77, 0.16);
+      color: #4a545b;
+      font-size: 0.75rem; line-height: 1rem;
+      text-decoration: none;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cap b { font-weight: 600; color: #0d3a4d; }
+    a.cap:hover { transform: translateY(-2px); }
+    a.cap:active { transform: translateY(3px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 3px 6px rgba(13, 58, 77, 0.16); }
+    .cap.free { background: transparent; box-shadow: none; border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); color: var(--muted); }
+    .hero .row-note { font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); margin: 1.5rem 0 0; }
+
+    section { margin-top: 6rem; }
+    .eyebrow { font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; }
+    section h2 { margin: 0 0 2rem; font-size: 1.875rem; line-height: 2.25rem; }
+
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+    .app {
+      position: relative;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app:hover { transform: translateY(-2px); border-color: var(--link); }
+    .app:target { border-color: var(--link); }
+    .app header { display: flex; align-items: center; justify-content: space-between; }
+    .app img { width: 3rem; height: 3rem; }
+    .app .fkey { font-size: 0.75rem; line-height: 1rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 0.5rem; border: 1px solid var(--line); color: var(--muted); }
+    .app h3 { margin: 0; font: 600 1.25rem/1.75rem "Unbounded", system-ui, sans-serif; }
+    .app h3 a { color: var(--text); text-decoration: none; }
+    .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+    .app p { margin: 0; font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+    .app .status { margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; }
+
+    /* Tagline: each word lights up as it reaches the middle of the screen. */
+    .tagline p {
+      font: 600 clamp(1.875rem, 5vw, 3rem)/1.15 "Unbounded", system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      max-width: 42.5rem;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .tagline .w { opacity: 0.3; transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .tagline .w.lit { opacity: 1; }
+
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 0; }
+    .rules h3 { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+    .rules p { margin: 0; font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+
+    .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 6rem; }
+
+    @media (max-width: 30rem) {
+      .row { gap: 0.375rem; }
+      .cap { padding: 0.25rem 0.375rem; border-radius: 0.5rem; font-size: 0.625rem; }
+      .top { margin-bottom: 3rem; }
+      .top nav a { margin-left: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .tagline .w { opacity: 1; transition: none; }
+      .cap, .app { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#apps">Skip to the apps</a>
   <main>
-    <h1 class="wordmark">alfabaykal</h1>
-    <p class="lede">I build small apps that each do one thing well.</p>
+    <div class="top">
+      <a class="name" href="/" aria-current="page">alfabaykal</a>
+      <nav aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="https://ko-fi.com/alfabaykal">Ko-fi</a>
+      </nav>
+    </div>
 
-    <h2>Projects</h2>
-    <ul class="projects">
-      <li>
-        <img src="/fsaver/icon.png" alt="">
-        <div>
-          <h3><a href="/fsaver/">fsaver</a></h3>
-          <p>Start the Mac screen saver with one key from F13 to F19.</p>
-        </div>
-      </li>
-      <li>
-        <img src="/ffocus/icon.png" alt="">
-        <div>
+    <div class="hero">
+      <h1>Give your F keys<br>a job</h1>
+      <p>The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. I make small Mac apps that each put one of them to work. One key, one job, nothing to set up.</p>
+
+      <ul class="row" aria-label="F13 to F19">
+        <li><span class="cap free" aria-label="F13, free">F13</span></li>
+        <li><span class="cap free" aria-label="F14, free">F14</span></li>
+        <li><span class="cap free" aria-label="F15, free">F15</span></li>
+        <li><span class="cap free" aria-label="F16, free">F16</span></li>
+        <li><a class="cap" href="#ffocus" aria-label="F17: ffocus"><span>F17</span><b>ffocus</b></a></li>
+        <li><a class="cap" href="#fstay" aria-label="F18: fstay"><span>F18</span><b>fstay</b></a></li>
+        <li><a class="cap" href="#fsaver" aria-label="F19: fsaver"><span>F19</span><b>fsaver</b></a></li>
+      </ul>
+      <p class="row-note">Default keys shown. Every app lets you move it to any key in the row.</p>
+    </div>
+
+    <section id="apps" class="reveal">
+      <p class="eyebrow">F keys</p>
+      <h2>Three keys taken</h2>
+      <ul class="apps">
+        <li class="app" id="ffocus">
+          <header><img src="/ffocus/icon.png" alt=""><span class="fkey">F17</span></header>
           <h3><a href="/ffocus/">ffocus</a></h3>
-          <p>One key starts 25 minutes of focus. No settings.</p>
-        </div>
-      </li>
-      <li>
-        <img src="/fstay/icon.png" alt="">
-        <div>
+          <p>Starts 25 minutes of focus. Press again to pause, twice to stop.</p>
+          <span class="status muted">Coming to the Mac App Store</span>
+        </li>
+        <li class="app" id="fstay">
+          <header><img src="/fstay/icon.png" alt=""><span class="fkey">F18</span></header>
           <h3><a href="/fstay/">fstay</a></h3>
-          <p>Keep your Mac awake with one key from F13 to F19.</p>
-        </div>
-      </li>
-    </ul>
+          <p>Keeps your Mac and its display awake. The pug in the menu bar opens its eyes.</p>
+          <span class="status muted">Coming to the Mac App Store</span>
+        </li>
+        <li class="app" id="fsaver">
+          <header><img src="/fsaver/icon.png" alt=""><span class="fkey">F19</span></header>
+          <h3><a href="/fsaver/">fsaver</a></h3>
+          <p>Starts the screen saver. Set macOS to ask for your password right away, and the same key locks your Mac.</p>
+          <span class="status muted">Coming to the Mac App Store</span>
+        </li>
+      </ul>
+    </section>
 
-    <footer>
-      <a href="https://github.com/alfabaykal">GitHub</a> ·
+    <section class="tagline" aria-label="Tagline">
+      <p>Press a key, get one thing done. Nothing to learn, nothing to allow.</p>
+    </section>
+
+    <section class="reveal">
+      <p class="eyebrow">Every app</p>
+      <h2>Same three rules</h2>
+      <ul class="rules">
+        <li>
+          <h3>No permissions</h3>
+          <p>The apps run in the App Store sandbox and never ask for Accessibility or Input Monitoring.</p>
+        </li>
+        <li>
+          <h3>Any key you like</h3>
+          <p>Each app picks a default key. Move it to any of F13 to F19 from its menu.</p>
+        </li>
+        <li>
+          <h3>Free</h3>
+          <p>No ads, no account, nothing locked. You can leave a tip inside the app if it earns one.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="muted">
+      <a href="https://github.com/alfabaykal">GitHub</a>
+      <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Report a bug</a>
       <a href="https://ko-fi.com/alfabaykal">Support me on Ko-fi</a>
     </footer>
   </main>
+
+  <script>
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Split the tagline into words so each can light up on its own.
+    const tagline = document.querySelector(".tagline p");
+    tagline.innerHTML = tagline.textContent.trim().split(/\s+/)
+      .map(word => `<span class="w">${word}</span>`).join(" ");
+
+    if (!still && "IntersectionObserver" in window) {
+      const once = (selector, options) => {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add(entry.target.classList.contains("w") ? "lit" : "in");
+            observer.unobserve(entry.target);
+          }
+        }, options);
+        document.querySelectorAll(selector).forEach(el => observer.observe(el));
+      };
+      once(".reveal", { threshold: 0.15 });
+      // A word lights up when it crosses a line 40% from the bottom of the screen.
+      once(".tagline .w", { rootMargin: "0px 0px -40% 0px" });
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+      document.querySelectorAll(".tagline .w").forEach(el => el.classList.add("lit"));
+    }
+  </script>
 </body>
 </html>
