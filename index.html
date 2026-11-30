@@ -43,7 +43,6 @@
     .nav .logo { font-weight: 600; }
     .nav .links { display: flex; gap: var(--s-200); }
     .nav .links a { color: var(--muted); }
-    .nav .theme-toggle { width: 2.25rem; height: 2.25rem; font-size: 1.125rem; }
 
     .hero { padding: var(--s-900) 0 0; }
     .hero h1 {
@@ -204,10 +203,11 @@
       <a href="#apps">Apps</a>
       <a href="#faq">FAQ</a>
     </span>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-      <i class="ph ph-sun" aria-hidden="true"></i>
-      <i class="ph ph-moon" aria-hidden="true"></i>
-    </button>
+    <div class="theme-switch" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" data-theme-choice="auto" aria-checked="true" aria-label="Auto, match the device" title="Auto"><i class="ph ph-circle-half" aria-hidden="true"></i></button>
+      <button type="button" role="radio" data-theme-choice="light" aria-checked="false" aria-label="Light" title="Light" tabindex="-1"><i class="ph ph-sun" aria-hidden="true"></i></button>
+      <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark" title="Dark" tabindex="-1"><i class="ph ph-moon" aria-hidden="true"></i></button>
+    </div>
   </nav>
 
   <main id="main">

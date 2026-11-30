@@ -111,24 +111,26 @@ ol.steps li { margin-bottom: var(--s-75); padding-left: var(--s-50); }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-200); margin-bottom: var(--s-500); }
 .back { display: inline-flex; align-items: center; gap: var(--s-75); }
 
-/* Theme toggle: the icon of the theme on screen, turning into the other one. */
-.theme-toggle {
-  position: relative;
-  width: 2.5rem; height: 2.5rem;
-  display: inline-grid; place-items: center;
+/* Theme switch: Auto follows the device, Light and Dark override it. */
+.theme-switch {
+  display: inline-flex; gap: var(--s-25);
+  padding: var(--s-25);
   border: 1px solid var(--line);
   border-radius: 9999px;
-  background: transparent;
-  color: var(--text);
-  font-size: 1.25rem;
-  cursor: pointer;
-  transition: transform 300ms var(--ease), background-color 300ms var(--ease);
 }
-.theme-toggle:hover { background: var(--surface); }
-.theme-toggle:active { transform: scale(0.98); }
-.theme-toggle i { grid-area: 1 / 1; transition: transform 500ms var(--ease), opacity 300ms var(--ease); }
-.theme-toggle[data-current="light"] .ph-moon,
-.theme-toggle[data-current="dark"] .ph-sun { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.theme-switch button {
+  width: 2rem; height: 2rem;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: 9999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+.theme-switch button:hover { color: var(--text); }
+.theme-switch button:active { transform: scale(0.98); }
+.theme-switch button[aria-checked="true"] { background: var(--text); color: var(--bg); }
 
 footer {
   margin-top: var(--s-700);
@@ -140,7 +142,5 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle, .theme-toggle i { transition: opacity 300ms linear; }
-  .theme-toggle[data-current="light"] .ph-moon,
-  .theme-toggle[data-current="dark"] .ph-sun { transform: none; }
+  .theme-switch button { transition: none; }
 }
