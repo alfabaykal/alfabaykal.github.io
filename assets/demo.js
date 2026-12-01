@@ -197,17 +197,43 @@
   };
 
   // ---------- fsaver (F19): the screen saver starts ----------
-  const night = $("night");
-  let nightSince = 0;
-  const wake = () => {
-    if (!night.classList.contains("on") || Date.now() - nightSince < 700) return;
-    night.classList.remove("on"); keys.get("F19").focus({ preventScroll: true }); say("fsaver started the screen saver. Welcome back.");
+  // A floating clock over slow light, the way classic screen savers keep a screen from burning in.
+  // It wakes on a click, a key or a real move of the mouse, not on a hand resting on it.
+  const night = $("night"), nightTime = $("night-time"), nightDate = $("night-date");
+  let nightSince = 0, moved = 0, last = null, clockTimer = null;
+  const showClock = () => {
+    const now = new Date();
+    nightTime.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    nightDate.textContent = now.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
   };
-  const fsaverPress = () => { nightSince = Date.now(); night.classList.add("on"); night.focus(); };
-  ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(type => night.addEventListener(type, wake, { passive: true }));
+  const wake = () => {
+    if (!night.classList.contains("on") || Date.now() - nightSince < 600) return;
+    night.classList.remove("on"); clearInterval(clockTimer);
+    keys.get("F19").focus({ preventScroll: true }); say("fsaver started the screen saver. Welcome back.");
+  };
+  const fsaverPress = () => {
+    nightSince = Date.now(); moved = 0; last = null;
+    showClock(); clockTimer = setInterval(showClock, 1000);
+    night.classList.add("on"); night.focus();
+  };
+  night.addEventListener("pointermove", e => {
+    if (last) moved += Math.hypot(e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY };
+    if (moved > 80) wake();
+  });
+  ["pointerdown", "keydown", "touchstart"].forEach(type => night.addEventListener(type, wake, { passive: true }));
+
+  // ---------- fbeat (F13): lo-fi starts; the same key stops it ----------
+  const beat = $("fbeat-item"), beatIcon = beat.querySelector(".beat");
+  const fbeatPress = () => {
+    const on = window.lofi.toggle();
+    beatIcon.classList.toggle("playing", on);
+    beat.querySelector(".visually-hidden").textContent = `fbeat, ${on ? "playing" : "stopped"}`;
+    say(on ? "fbeat: lo-fi is playing, written as it plays. Press F13 again to stop." : "fbeat: stopped.");
+  };
 
   // ---------- The keys ----------
-  const downs = { F16: fjotDown, F17: ffocusPress, F18: fstayPress, F19: fsaverPress };
+  const downs = { F13: fbeatPress, F16: fjotDown, F17: ffocusPress, F18: fstayPress, F19: fsaverPress };
   const ups = { F16: fjotUp };
   const down = name => {
     keys.get(name).classList.add("down");

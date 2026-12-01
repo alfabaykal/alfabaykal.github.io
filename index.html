@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
-  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fjot, ffocus, fstay and fsaver each give one of them a job. Free, no permissions.">
+  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fbeat, fjot, ffocus, fstay and fsaver each give one of them a job. Free, no permissions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alfabaykal.github.io/">
   <meta property="og:title" content="Give your F keys a job">
@@ -28,7 +28,7 @@
       { "@type": "Question", "name": "Do the apps need Accessibility access?", "acceptedAnswer": { "@type": "Answer", "text": "No. They listen only for the one key you chose, through a standard macOS hotkey." } },
       { "@type": "Question", "name": "What if another app already uses my key?", "acceptedAnswer": { "@type": "Answer", "text": "The app can’t use a key another app already holds. It says so at the top of its menu, and you pick another key there." } },
       { "@type": "Question", "name": "Are they really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is locked. If an app earns it, you can leave a tip through the App Store." } },
-      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "All four are waiting for App Store review. Links appear here once Apple approves them." } }
+      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "fjot, ffocus, fstay and fsaver are waiting for App Store review, and fbeat follows. Links appear here once Apple approves them." } }
     ]
   }
   </script>
@@ -38,7 +38,7 @@
 
   <div class="banner">
     <div class="container">
-      <span>All four apps are waiting for App Store review.</span>
+      <span>Five apps are on their way to the App Store.</span>
       <a href="#get">When can I get them?</a>
     </div>
   </div>
@@ -51,6 +51,7 @@
         <a href="#questions">Questions</a>
       </nav>
       <div class="extras" aria-label="Menu bar">
+        <span class="extra" id="fbeat-item" title="fbeat"><span class="beat" aria-hidden="true"></span><span class="visually-hidden">fbeat, stopped</span></span>
         <span class="extra" title="fjot"><i class="ph ph-note" aria-hidden="true"></i><span class="visually-hidden">fjot</span></span>
         <span class="extra" id="ffocus-item" title="ffocus"><i class="ph ph-timer" aria-hidden="true"></i><span class="visually-hidden">ffocus, idle</span></span>
         <span class="extra" id="fstay-item" title="fstay"><span class="pug" aria-hidden="true"></span><span class="visually-hidden">fstay, off</span></span>
@@ -71,11 +72,11 @@
       <div class="hero-text">
         <h1>Give your F&nbsp;keys a&nbsp;job</h1>
         <p class="lead">macOS leaves F13 to F19 blank. Each app gives one a&nbsp;job.</p>
-        <p class="readout" id="readout" aria-live="polite">Press F16 to F19 here or on your keyboard. Hold F16 to see the stickies.</p>
+        <p class="readout" id="readout" aria-live="polite">Press F13 or F16 to F19 here or on your keyboard. Hold F16 to see the stickies.</p>
       </div>
 
       <div class="board">
-        <ol class="callouts" aria-hidden="true"><li class="free" style="--c:33.393%"><span>free</span></li><li class="free" style="--c:42.321%"><span>free</span></li><li class="free" style="--c:51.250%"><span>free</span></li><li class="app" style="--c:64.643%"><span>fjot</span></li><li class="app" style="--c:73.571%"><span>ffocus</span></li><li class="app" style="--c:82.500%"><span>fstay</span></li><li class="app" style="--c:91.429%"><span>fsaver</span></li></ol>
+        <ol class="callouts" aria-hidden="true"><li class="app" style="--c:33.393%"><span>fbeat</span></li><li class="free" style="--c:42.321%"><span>free</span></li><li class="free" style="--c:51.250%"><span>free</span></li><li class="app" style="--c:64.643%"><span>fjot</span></li><li class="app" style="--c:73.571%"><span>ffocus</span></li><li class="app" style="--c:82.500%"><span>fstay</span></li><li class="app" style="--c:91.429%"><span>fsaver</span></li></ol>
         <div class="kb" role="group" aria-label="A sketch of a full-size keyboard. F13 to F19 work." style="--ar:1120/732">
           <span class="case" aria-hidden="true"></span>
           <span class="cap " style="--l:-1.786%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
@@ -90,7 +91,7 @@
           <span class="cap " style="--l:0.446%;--t:67.760%;--w:23.482%;--h:12.022%"><span class="legend"></span></span>
           <span class="cap " style="--l:13.839%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
           <span class="cap " style="--l:2.679%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
-          <button class="key" type="button" data-key="F13" aria-label="F13, free" style="--l:29.464%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F13</span></button>
+          <button class="key" type="button" data-key="F13" data-app="fbeat" aria-label="F13, fbeat" style="--l:29.464%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F13</span></button>
           <button class="key" type="button" data-key="F14" aria-label="F14, free" style="--l:38.393%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F14</span></button>
           <button class="key" type="button" data-key="F15" aria-label="F15, free" style="--l:47.321%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F15</span></button>
           <button class="key" type="button" data-key="F16" data-app="fjot" aria-label="F16, fjot" style="--l:60.714%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F16</span></button>
@@ -133,22 +134,32 @@
     <section id="apps" aria-labelledby="apps-title">
       <div class="container">
         <div class="head">
-          <h2 id="apps-title">Four keys, four jobs</h2>
+          <h2 id="apps-title">Five keys, five jobs</h2>
           <p>The keys are defaults. Each app lets you move it to any key from F13 to F19.</p>
         </div>
 
         <div data-switch>
           <div class="tabs" role="tablist" aria-label="Apps" hidden>
-            <button class="tab" role="tab" id="tab-fjot" aria-controls="panel-fjot" aria-selected="true" data-app="fjot"><span class="legend">F16</span>fjot</button>
+            <button class="tab" role="tab" id="tab-fbeat" aria-controls="panel-fbeat" aria-selected="true" data-app="fbeat"><span class="legend">F13</span>fbeat</button>
+            <button class="tab" role="tab" id="tab-fjot" aria-controls="panel-fjot" aria-selected="false" tabindex="-1" data-app="fjot"><span class="legend">F16</span>fjot</button>
             <button class="tab" role="tab" id="tab-ffocus" aria-controls="panel-ffocus" aria-selected="false" tabindex="-1" data-app="ffocus"><span class="legend">F17</span>ffocus</button>
             <button class="tab" role="tab" id="tab-fstay" aria-controls="panel-fstay" aria-selected="false" tabindex="-1" data-app="fstay"><span class="legend">F18</span>fstay</button>
             <button class="tab" role="tab" id="tab-fsaver" aria-controls="panel-fsaver" aria-selected="false" tabindex="-1" data-app="fsaver"><span class="legend">F19</span>fsaver</button>
           </div>
 
-          <div class="panel" role="tabpanel" tabindex="0" id="panel-fjot" aria-labelledby="tab-fjot">
-            <figure class="shot"><img src="/assets/shots/fjot.jpg" width="1600" height="1000" alt="fjot: a search field over a list of notes, with a yellow Groceries sticky pinned beside it"></figure>
+          <div class="panel" role="tabpanel" tabindex="0" id="panel-fbeat" aria-labelledby="tab-fbeat">
+            <figure class="shot"><img src="/assets/shots/fbeat.jpg" width="1600" height="1000" alt="fbeat: the F13 key with headphones and the settings window with the music key set to F13"></figure>
             <div class="app">
-              <img src="/fjot/icon.png" width="72" height="72" alt="">
+              <img src="/fbeat/icon.png" width="72" height="72" alt="">
+              <h3><a href="/fbeat/">fbeat</a></h3>
+              <span class="fkey">F13</span>
+              <p>Starts lo-fi music that the Mac writes as it plays, so it never repeats. Press again to stop.</p>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" tabindex="0" id="panel-fjot" aria-labelledby="tab-fjot">
+            <figure class="shot"><img src="/assets/shots/fjot.jpg" width="1600" height="1000" loading="lazy" alt="fjot: a search field over a list of notes, with a yellow Groceries sticky pinned beside it"></figure>
+            <div class="app">
+              <img src="/fjot/icon.png" width="72" height="72" alt="" loading="lazy">
               <h3><a href="/fjot/">fjot</a></h3>
               <span class="fkey">F16</span>
               <p>Opens a notes window: type to write or search. Hold the key to see your pinned stickies.</p>
@@ -213,7 +224,7 @@
           <dd>The app can’t use a key another app already holds. It says so at the top of its menu, and you pick another key there.</dd>
           <dt>Are they really free?</dt>
           <dd>Yes. Nothing is locked. If an app earns it, you can leave a tip through the App Store.</dd>
-          <dt>Found a bug or have an idea for F13 to F15?</dt>
+          <dt>Found a bug or have an idea for F14 or F15?</dt>
           <dd><a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</dd>
         </dl>
       </div>
@@ -226,6 +237,7 @@
           <p>The apps are waiting for App Store review. Links to the store appear here once Apple approves them.</p>
         </div>
         <ul class="icons">
+          <li><img src="/fbeat/icon.png" width="96" height="96" alt="" loading="lazy"><b>fbeat</b><span>F13</span></li>
           <li><img src="/fjot/icon.png" width="96" height="96" alt="" loading="lazy"><b>fjot</b><span>F16</span></li>
           <li><img src="/ffocus/icon.png" width="96" height="96" alt="" loading="lazy"><b>ffocus</b><span>F17</span></li>
           <li><img src="/fstay/icon.png" width="96" height="96" alt="" loading="lazy"><b>fstay</b><span>F18</span></li>
@@ -245,6 +257,7 @@
         </nav>
         <nav aria-label="Privacy policies">
           <span>Privacy:</span>
+          <a href="/fbeat/privacy/">fbeat</a>
           <a href="/fjot/privacy/">fjot</a>
           <a href="/ffocus/privacy/">ffocus</a>
           <a href="/fstay/privacy/">fstay</a>
@@ -270,8 +283,9 @@
   </div>
   <div class="stickies" id="stickies" hidden></div>
   <div class="hud" id="hud" aria-hidden="true"></div>
-  <div class="night" id="night" role="button" tabindex="-1" aria-label="Wake up"><span>Move the mouse or press a key to wake up</span></div>
+  <div class="night" id="night" role="button" tabindex="-1" aria-label="Screen saver. Click or press a key to wake up"><div class="float"><span class="time" id="night-time"></span><span class="date" id="night-date"></span></div></div>
 
+  <script src="/assets/lofi.js"></script>
   <script src="/assets/demo.js"></script>
 </body>
 </html>

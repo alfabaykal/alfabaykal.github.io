@@ -48,7 +48,8 @@
       const value = nextChoice();
       // Crossfade the whole page between themes where the browser supports view transitions.
       if (document.startViewTransition && !still.matches) {
-        document.startViewTransition(() => { apply(value); refresh(); });
+        // A quick second press skips the running crossfade; that skip is expected, not an error.
+        document.startViewTransition(() => { apply(value); refresh(); }).ready.catch(() => {});
       } else {
         apply(value);
         refresh();
