@@ -1,0 +1,62 @@
+/* Dose, tuned to Baikal: ice paper, deep-water ink, winter-sky accent. Plastic tints mark the apps' keys. */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --color-paper: oklch(97.4% 0.009 220); --color-paper-2: oklch(95.2% 0.016 220); --color-paper-3: oklch(91.5% 0.024 220);
+  --color-ink: oklch(30% 0.06 225); --color-ink-2: oklch(38% 0.05 225); --color-muted: oklch(48% 0.03 225);
+  --color-rule: oklch(86.5% 0.022 220);
+  --color-accent: oklch(52% 0.1 235); --color-accent-deep: oklch(44% 0.09 235); --color-accent-soft: oklch(89% 0.05 225); --color-accent-ink: oklch(99% 0.004 220);
+  --color-focus: oklch(48% 0.12 235);
+  --color-band: oklch(30% 0.06 225); --color-band-ink: oklch(97% 0.009 220);
+  --color-night: oklch(13% 0.02 230); --color-night-ink: oklch(82% 0.02 220);
+  --p-clear: oklch(93% 0.012 220); --p-fjot: oklch(92% 0.07 95); --p-ffocus: oklch(88% 0.06 195);
+  --p-fstay: oklch(88% 0.055 60); --p-fsaver: oklch(85% 0.05 275);
+  --light: oklch(99.5% 0.01 90); --glint: oklch(100% 0 0); --plastic-alpha: 62%;
+  --font-display: "Schibsted Grotesk", ui-sans-serif, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-outlier: "DM Mono", ui-monospace, monospace;
+  --radius-card: 14px; --radius-input: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(30% 0.04 225 / 0.08), 0 24px 48px -24px oklch(35% 0.07 225 / 0.35);
+  --shadow-lift: 0 1px 1px oklch(30% 0.04 225 / 0.10), 8px 18px 28px -14px oklch(32% 0.06 225 / 0.30), 18px 40px 60px -30px oklch(35% 0.07 225 / 0.28);
+  --tracking-display: -0.03em; --display-weight: 700;
+}
+
+/* Night ground: the device's dark mode, unless the visitor picked Light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: oklch(17% 0.03 225); --color-paper-2: oklch(20.5% 0.035 225); --color-paper-3: oklch(25% 0.04 225);
+    --color-ink: oklch(95% 0.012 220); --color-ink-2: oklch(86% 0.016 220); --color-muted: oklch(73% 0.02 220);
+    --color-rule: oklch(32% 0.035 225);
+    --color-accent: oklch(78% 0.09 225); --color-accent-deep: oklch(70% 0.09 228); --color-accent-soft: oklch(36% 0.06 225); --color-accent-ink: oklch(18% 0.03 225);
+    --color-focus: oklch(80% 0.1 225);
+    --color-band: oklch(24% 0.045 225); --color-band-ink: oklch(95% 0.012 220);
+    --p-clear: oklch(40% 0.025 225); --p-fjot: oklch(48% 0.07 95); --p-ffocus: oklch(44% 0.06 195);
+    --p-fstay: oklch(45% 0.055 60); --p-fsaver: oklch(42% 0.06 275);
+    --light: oklch(40% 0.03 220); --glint: oklch(78% 0.02 220); --plastic-alpha: 70%;
+    --shadow-card: 0 1px 2px oklch(5% 0.02 225 / 0.4), 0 24px 48px -24px oklch(5% 0.02 225 / 0.7);
+    --shadow-lift: 0 1px 1px oklch(5% 0.02 225 / 0.5), 8px 18px 28px -14px oklch(5% 0.02 225 / 0.6), 18px 40px 60px -30px oklch(5% 0.02 225 / 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.03 225); --color-paper-2: oklch(20.5% 0.035 225); --color-paper-3: oklch(25% 0.04 225);
+  --color-ink: oklch(95% 0.012 220); --color-ink-2: oklch(86% 0.016 220); --color-muted: oklch(73% 0.02 220);
+  --color-rule: oklch(32% 0.035 225);
+  --color-accent: oklch(78% 0.09 225); --color-accent-deep: oklch(70% 0.09 228); --color-accent-soft: oklch(36% 0.06 225); --color-accent-ink: oklch(18% 0.03 225);
+  --color-focus: oklch(80% 0.1 225);
+    --color-band: oklch(24% 0.045 225); --color-band-ink: oklch(95% 0.012 220);
+  --p-clear: oklch(40% 0.025 225); --p-fjot: oklch(48% 0.07 95); --p-ffocus: oklch(44% 0.06 195);
+  --p-fstay: oklch(45% 0.055 60); --p-fsaver: oklch(42% 0.06 275);
+  --light: oklch(40% 0.03 220); --glint: oklch(78% 0.02 220); --plastic-alpha: 70%;
+  --shadow-card: 0 1px 2px oklch(5% 0.02 225 / 0.4), 0 24px 48px -24px oklch(5% 0.02 225 / 0.7);
+  --shadow-lift: 0 1px 1px oklch(5% 0.02 225 / 0.5), 8px 18px 28px -14px oklch(5% 0.02 225 / 0.6), 18px 40px 60px -30px oklch(5% 0.02 225 / 0.6);
+}
