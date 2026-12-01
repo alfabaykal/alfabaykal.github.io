@@ -224,12 +224,17 @@
   ["pointerdown", "keydown", "touchstart"].forEach(type => night.addEventListener(type, wake, { passive: true }));
 
   // ---------- fbeat (F13): lo-fi starts; the same key stops it ----------
-  const beat = $("fbeat-item"), beatIcon = beat.querySelector(".beat");
-  const fbeatPress = () => {
-    const on = window.lofi.toggle();
+  // The sound is a recording of fbeat itself; the app writes new music every time.
+  const beat = $("fbeat-item"), beatIcon = beat.querySelector(".beat"), beatAudio = $("fbeat-demo");
+  const showBeat = on => {
     beatIcon.classList.toggle("playing", on);
     beat.querySelector(".visually-hidden").textContent = `fbeat, ${on ? "playing" : "stopped"}`;
-    say(on ? "fbeat: lo-fi is playing, written as it plays. Press F13 again to stop." : "fbeat: stopped.");
+  };
+  beatAudio.addEventListener("playing", () => { showBeat(true); say("fbeat: lo-fi is playing. This is a recording of the app; on the Mac it never repeats. Press F13 again to stop."); });
+  beatAudio.addEventListener("pause", () => { showBeat(false); say("fbeat: stopped."); });
+  const fbeatPress = () => {
+    if (beatAudio.paused) beatAudio.play().catch(() => { showBeat(false); say("fbeat: the browser blocked the sound. Press F13 again."); });
+    else beatAudio.pause();
   };
 
   // ---------- The keys ----------

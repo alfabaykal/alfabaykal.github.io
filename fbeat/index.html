@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fbeat</title>
-  <meta name="description" content="fbeat plays endless lo-fi music on one key from F13 to F19. The Mac writes the music as it plays, so it never repeats. Press the key again and it stops.">
+  <meta name="description" content="fbeat plays endless lo-fi with one key from F13 to F19 on the full-size Magic Keyboard. The music is written on your Mac as it plays.">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,13 +19,24 @@
       background: linear-gradient(#ffffff, #f1f3f5);
       box-shadow: 0 1px 0 #d4d9dd, 0 6px 0 #c3cad0, 0 10px 18px rgba(13, 58, 77, 0.18);
       color: #4a545b; font: 400 1.05rem/1 "Golos Text", system-ui, sans-serif;
-      display: grid; place-items: end start; padding: 0.9rem 1rem; cursor: pointer;
-      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      display: grid; grid-template-rows: 1fr auto; justify-items: start; padding: 0.9rem 1rem; cursor: pointer;
+      user-select: none; -webkit-user-select: none;
       transition: transform 80ms ease, box-shadow 80ms ease;
     }
-    .key:active, .key.on { transform: translateY(5px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 4px 8px rgba(13, 58, 77, 0.18); }
-    .key-hint { font-size: 0.9375rem; color: var(--muted); margin: 0.75rem 0 0; min-height: 1.5em; }
-    @media (prefers-reduced-motion: reduce) { .key { transition: none; } }
+    .key:active { transform: translateY(5px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 4px 8px rgba(13, 58, 77, 0.18); }
+    .key-hint { font-size: 0.9375rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+    /* The demo: three bars on the key move while the sample plays. */
+    .bars { justify-self: end; display: flex; align-items: flex-end; gap: 0.22rem; height: 1.6rem; }
+    .bars i { width: 0.3rem; height: 0.35rem; border-radius: 0.15rem; background: #ee7366; }
+    .key.playing .bars i { animation: bar 900ms ease-in-out infinite alternate; }
+    .key.playing .bars i:nth-child(2) { animation-duration: 700ms; }
+    .key.playing .bars i:nth-child(3) { animation-duration: 1100ms; }
+    @keyframes bar { to { height: 1.6rem; } }
+    @media (prefers-reduced-motion: reduce) {
+      .key { transition: none; }
+      .key.playing .bars i { animation: none; height: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -41,18 +52,21 @@
 
     <div class="hero">
       <div>
-        <button class="key" id="key" type="button" aria-pressed="false" aria-describedby="key-hint">F13</button>
-        <p class="key-hint" id="key-hint" aria-live="polite">Press it. Sound on.</p>
+        <button class="key" id="key" type="button" aria-pressed="false" aria-describedby="key-hint">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>F13</span>
+        </button>
+        <p class="key-hint" id="key-hint">Press it. Sound on.</p>
       </div>
       <div>
         <h1 class="wordmark">fbeat</h1>
       </div>
     </div>
 
-    <p class="lede">Press one key and lo-fi starts. Press it again and it stops.</p>
+    <p class="lede">One key starts lo-fi. The same key stops it.</p>
 
-    <p>fbeat writes the music on your Mac as it plays: piano, soft drums, a warm bass, now and then a guitar or a vibraphone. Every few minutes the song moves on to a new tempo, key and mood, so it never repeats. Nothing streams and nothing is downloaded.</p>
-    <p>The key above plays a simpler version, made in your browser, to give you the idea.</p>
+    <p>Press F13 in any app and music starts. Press it again and it stops. There are no playlists to pick, no account and no internet: fbeat writes the music on your Mac as it plays, so it never repeats.</p>
+    <p>A piece runs for a few minutes in one mood: warm, nostalgic, melancholy or dreamy. Then the tempo, key and instruments change. Piano leads; guitar, vibraphone, electric piano, bass and soft drums come and go.</p>
 
     <h2>Set it up</h2>
     <ol class="steps">
@@ -62,13 +76,13 @@
     </ol>
 
     <h2>Questions</h2>
-    <p><b>Why F13?</b> macOS gives F14 and F15 to display brightness, so F13 is the first key that is free.</p>
-    <p><b>Does it need the internet?</b> No. The music is made on the Mac, with no network and no recorded tracks to stream.</p>
+    <p><b>Is it a radio or a recording?</b> Neither. The sample on this page is a recording of fbeat; the app itself composes new music every time, by rules, with no network.</p>
     <p><b>The key does nothing.</b> Another app may hold it. The menu says so; pick a different key there.</p>
+    <p><b>F14 or F15 changes the brightness.</b> macOS gives those two keys to the display by default. Use another key, or turn the two shortcuts off in System Settings › Keyboard › Keyboard Shortcuts › Display.</p>
     <p><b>Does it need any permissions?</b> No. fbeat runs in the App Store sandbox and asks for none.</p>
 
     <h2>Credits</h2>
-    <p>The piano in the app is the Salamander Grand Piano by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and resampled.</p>
+    <p>Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0), shortened and resampled. Guitar and vibraphone come from the public-domain libraries of the FreePats project and Versilian Studios.</p>
 
     <h2>Support</h2>
     <p>Found a bug or have an idea? <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</p>
@@ -79,23 +93,19 @@
     </footer>
   </main>
 
-  <script src="/assets/lofi.js"></script>
+  <audio id="demo" src="/fbeat/demo.m4a" preload="none" loop></audio>
   <script>
     const key = document.getElementById("key");
-    const hint = document.getElementById("key-hint");
-    const press = () => {
-      const on = window.lofi.toggle();
-      key.classList.toggle("on", on);
-      key.setAttribute("aria-pressed", on);
-      hint.textContent = on ? "Playing. Press again to stop." : "Stopped.";
-    };
-    key.addEventListener("click", press);
-    // The real F13, where the keyboard has it and the browser sees it.
-    document.addEventListener("keydown", event => {
-      if (event.key !== "F13" || event.repeat) return;
-      event.preventDefault();
-      press();
+    const demo = document.getElementById("demo");
+    function show(playing) {
+      key.classList.toggle("playing", playing);
+      key.setAttribute("aria-pressed", String(playing));
+    }
+    key.addEventListener("click", () => {
+      if (demo.paused) { demo.play().catch(() => show(false)); } else { demo.pause(); }
     });
+    demo.addEventListener("playing", () => show(true));
+    demo.addEventListener("pause", () => show(false));
   </script>
 </body>
 </html>
