@@ -1,5 +1,5 @@
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Dose (deal 3/3, seed four-free-mac-menu-a689·6ee1f7f9·2026-12-01·r0) · redesign: full · draw: b69e89
- * hero: Corridor, the keyboard under the head · nav: banner over a retracting bar · footer: statement · imagery: the product (App Store screenshots) · signature: a photograph of my Magic Keyboard's corner whose F13 to F19 keys do what each app does · dose: night ground in dark mode, accent moved to Baikal sky
+ * hero: Corridor, the keyboard under the head · nav: banner over a retracting bar · footer: statement · imagery: the product (App Store screenshots) · signature: an ink sketch of a full-size keyboard's corner whose F13 to F19 keys do what each app does · dose: night ground in dark mode, accent moved to Baikal sky
  * axes: light/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, no store link exists yet, so the keyboard itself is the hero's action and the close says when links arrive */
 /* Hallmark · waive 24b · .fjot .q, .sticky, .hud .card · sizes taken from the apps' own SwiftUI layouts so the demo matches them */
@@ -67,26 +67,29 @@ a:hover { text-decoration-thickness: 2px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .light span { opacity: 0.35; } }
 :root[data-theme="dark"] .light span { opacity: 0.35; }
 
-/* The keyboard: a photograph of my own Magic Keyboard, straightened and cut from the table.
-   F13 to F19 are buttons laid exactly over their keys; each carries its own slice of the photo,
-   so a press can sink the key a little. The keyboard fades out to the left, where it goes on. */
-.board { width: 100%; }
-.kb { position: relative; width: 100%; aspect-ratio: 1869 / 1220; -webkit-mask-image: linear-gradient(to right, transparent, black 14%); mask-image: linear-gradient(to right, transparent, black 14%); filter: drop-shadow(0 24px 30px var(--cap-drop)); }
-.kb img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.kb .key {
-  position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); padding: 0; border: 0; cursor: pointer;
-  border-radius: 6% / 6.5%;
-  background: url("/assets/keyboard.webp") var(--bx) var(--by) / var(--bw) var(--bh) no-repeat;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
-  transition: transform 70ms var(--ease-out), filter 70ms var(--ease-out);
+/* The keyboard: an ink sketch of a full-size keyboard's corner, standard geometry, no maker's details.
+   Every key is drawn the same way: an outline and the inner edge of its top. F13 to F19 are buttons;
+   a pressed key sinks and fills with the accent. The case fades out to the left, where it goes on. */
+.board { width: 100%; container-type: inline-size; }
+.kb { --ink: color-mix(in oklab, var(--color-ink) 78%, transparent); --line: max(1px, 0.16cqi); position: relative; width: 100%; aspect-ratio: var(--ar); -webkit-mask-image: linear-gradient(to right, transparent, black 22%); mask-image: linear-gradient(to right, transparent, black 22%); }
+.kb .case { position: absolute; inset: 0; border: var(--line) solid var(--ink); border-left: 0; border-radius: 0 3.2cqi 3.2cqi 0; }
+.kb > .cap, .kb > .key {
+  position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h);
+  border: var(--line) solid var(--ink); border-radius: 0.9cqi;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 0.55cqi var(--color-paper), inset 0 0 0 calc(0.55cqi + var(--line)) color-mix(in oklab, var(--ink) 35%, transparent);
+  color: var(--color-ink-2); font: 500 1.25cqi/1.1 var(--font-body);
 }
-.kb .key.corner { border-top-right-radius: 34% 36%; }
-.kb .key:hover { filter: brightness(1.03); }
-.kb .key:active, .kb .key.down { transform: translateY(1.5%) scale(0.985); filter: brightness(0.96); }
+.kb .legend { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.kb .sym .legend { font-size: 1.9cqi; font-weight: 400; }
+.kb .bottom .legend { place-items: end center; padding-bottom: 1.2cqi; }
+.kb .key .legend { place-items: start start; padding: 0.9cqi 1cqi; font: 500 1.15cqi/1 var(--font-outlier); color: var(--color-ink); }
+.kb .key { padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 70ms var(--ease-out), background-color 120ms var(--ease-out); }
+.kb .key[data-app] { border-color: var(--color-ink); }
+.kb .key:hover { background-color: var(--color-paper-2); box-shadow: inset 0 0 0 0.55cqi var(--color-paper-2), inset 0 0 0 calc(0.55cqi + var(--line)) color-mix(in oklab, var(--ink) 35%, transparent); }
+.kb .key:active, .kb .key.down { transform: translateY(0.25cqi); background-color: var(--color-accent-soft); box-shadow: inset 0 0 0 0.55cqi var(--color-accent-soft), inset 0 0 0 calc(0.55cqi + var(--line)) var(--color-accent); border-color: var(--color-accent); }
 .kb .key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .kb .key:disabled { opacity: 0.55; cursor: not-allowed; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kb { filter: brightness(0.86) drop-shadow(0 24px 30px var(--cap-drop)); } }
-:root[data-theme="dark"] .kb { filter: brightness(0.86) drop-shadow(0 24px 30px var(--cap-drop)); }
 
 /* Callouts over the F keys, the way Apple labels its diagrams. */
 .callouts { position: relative; list-style: none; margin: 0 0 var(--space-2xs); padding: 0; height: 44px; font-size: var(--text-sm); }
@@ -158,20 +161,15 @@ section { padding-block: var(--section-gap-s); }
 /* The apps: a switcher whose tabs are plastic keys. */
 .tabs { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xl); }
 .tab {
-  --t: var(--p-clear);
-  display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 52px; padding: 0 var(--space-lg) 0 var(--space-md);
-  border: 0; border-radius: var(--radius-input); cursor: pointer; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body);
-  background: linear-gradient(color-mix(in oklab, var(--glint) 38%, transparent), transparent 40%), color-mix(in oklab, var(--t) var(--plastic-alpha), var(--color-paper));
-  box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px color-mix(in oklab, var(--t) 50%, var(--color-rule)), 0 3px 0 color-mix(in oklab, var(--t) 55%, var(--color-ink) 25%);
-  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  --ink: color-mix(in oklab, var(--color-ink) 78%, transparent);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 112px; height: 84px; padding: var(--space-sm);
+  border: 1.5px solid var(--color-ink); border-radius: var(--radius-input); cursor: pointer; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body);
+  background: var(--color-paper); box-shadow: inset 0 0 0 5px var(--color-paper), inset 0 0 0 6px color-mix(in oklab, var(--ink) 35%, transparent);
+  transition: transform 70ms var(--ease-out), background-color 120ms var(--ease-out);
 }
-.tab .legend { font: 400 var(--text-sm)/1 var(--font-outlier); color: var(--color-ink-2); }
-.tab[data-app="fjot"] { --t: var(--p-fjot); }
-.tab[data-app="ffocus"] { --t: var(--p-ffocus); }
-.tab[data-app="fstay"] { --t: var(--p-fstay); }
-.tab[data-app="fsaver"] { --t: var(--p-fsaver); }
-.tab:hover { filter: brightness(1.03); }
-.tab:active, .tab[aria-selected="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 var(--glint), inset 0 0 0 2px var(--color-accent), 0 0 0 1px var(--color-accent), 0 0 0 var(--color-accent-deep); }
+.tab .legend { font: 500 var(--text-sm)/1 var(--font-outlier); color: var(--color-ink-2); }
+.tab:hover { background-color: var(--color-paper-2); box-shadow: inset 0 0 0 5px var(--color-paper-2), inset 0 0 0 6px color-mix(in oklab, var(--ink) 35%, transparent); }
+.tab:active, .tab[aria-selected="true"] { transform: translateY(2px); background-color: var(--color-accent-soft); border-color: var(--color-accent); box-shadow: inset 0 0 0 5px var(--color-accent-soft), inset 0 0 0 6px var(--color-accent); }
 .tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .tab:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -232,11 +230,12 @@ footer { padding-block: var(--space-3xl) var(--space-2xl); }
   .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 }
 @media (max-width: 40rem) {
-  .callouts { font-size: var(--text-xs); height: 36px; }
+  .callouts { font-size: var(--text-xs); height: 52px; }
+  .callouts li:nth-child(even)::after { height: 30px; }
   .stickies { right: 16px; top: auto; bottom: 16px; }
   .share { grid-template-columns: minmax(0, 1fr); }
   .share li { min-height: 0; }
-  .tab { padding-inline: var(--space-sm); }
+  .tab { width: 76px; height: 64px; padding: var(--space-xs); font-size: var(--text-sm); }
   .icons img { width: 72px; height: 72px; }
 }
 
