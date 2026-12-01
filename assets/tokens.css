@@ -20,6 +20,17 @@
   --color-night: oklch(13% 0.02 230); --color-night-ink: oklch(82% 0.02 220);
   --p-clear: oklch(93% 0.012 220); --p-fjot: oklch(92% 0.07 95); --p-ffocus: oklch(88% 0.06 195);
   --p-fstay: oklch(88% 0.055 60); --p-fsaver: oklch(85% 0.05 275);
+
+  /* Magic Keyboard: silver aluminium, white keys (the black-key model in dark mode). */
+  --font-key: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --alu-hi: oklch(93% 0.004 250); --alu-lo: oklch(84% 0.006 250); --alu-edge: oklch(76% 0.007 250); --alu-well: oklch(80% 0.006 250);
+  --cap-hi: oklch(100% 0 0); --cap-lo: oklch(96.5% 0.002 250); --cap-legend: oklch(52% 0.006 250); --cap-rim: oklch(70% 0.006 250 / 0.55); --cap-drop: oklch(30% 0.01 250 / 0.28);
+  /* fjot, ffocus and fsaver surfaces, from the apps. */
+  --panel: oklch(97% 0.004 250 / 0.78); --panel-ink: oklch(22% 0.005 250); --panel-ink-2: oklch(48% 0.006 250); --panel-ink-3: oklch(62% 0.006 250); --panel-rule: oklch(22% 0.005 250 / 0.12); --panel-select: oklch(22% 0.005 250 / 0.08);
+  --pin: oklch(80% 0.15 85);
+  --sticky-hi: oklch(96% 0.11 102); --sticky-lo: oklch(93% 0.13 98); --sticky-ink: oklch(27% 0.04 95);
+  --hud-tint: oklch(14% 0.01 220 / 0.4); --hud-ink: oklch(97% 0.004 220); --hud-glass: oklch(20% 0.005 250 / 0.42); --hud-done: oklch(81% 0.1 160);
+  --saver-1: oklch(24% 0.06 232); --saver-2: oklch(34% 0.07 232); --saver-3: oklch(15% 0.04 232);
   --light: oklch(99.5% 0.01 90); --glint: oklch(100% 0 0); --plastic-alpha: 62%;
   --font-display: "Schibsted Grotesk", ui-sans-serif, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, sans-serif;
   --font-outlier: "DM Mono", ui-monospace, monospace;
@@ -41,7 +52,13 @@
     --color-band: oklch(24% 0.045 225); --color-band-ink: oklch(95% 0.012 220);
     --p-clear: oklch(40% 0.025 225); --p-fjot: oklch(48% 0.07 95); --p-ffocus: oklch(44% 0.06 195);
     --p-fstay: oklch(45% 0.055 60); --p-fsaver: oklch(42% 0.06 275);
-    --light: oklch(40% 0.03 220); --glint: oklch(78% 0.02 220); --plastic-alpha: 70%;
+
+    --cap-hi: oklch(27% 0.003 250); --cap-lo: oklch(21% 0.003 250); --cap-legend: oklch(76% 0.004 250); --cap-rim: oklch(10% 0 0 / 0.6); --cap-drop: oklch(10% 0 0 / 0.45);
+    --panel: oklch(26% 0.004 250 / 0.8); --panel-ink: oklch(96% 0.002 250); --panel-ink-2: oklch(76% 0.004 250); --panel-ink-3: oklch(62% 0.004 250); --panel-rule: oklch(100% 0 0 / 0.1); --panel-select: oklch(100% 0 0 / 0.08);
+  
+  --cap-hi: oklch(27% 0.003 250); --cap-lo: oklch(21% 0.003 250); --cap-legend: oklch(76% 0.004 250); --cap-rim: oklch(10% 0 0 / 0.6); --cap-drop: oklch(10% 0 0 / 0.45);
+  --panel: oklch(26% 0.004 250 / 0.8); --panel-ink: oklch(96% 0.002 250); --panel-ink-2: oklch(76% 0.004 250); --panel-ink-3: oklch(62% 0.004 250); --panel-rule: oklch(100% 0 0 / 0.1); --panel-select: oklch(100% 0 0 / 0.08);
+  --light: oklch(40% 0.03 220); --glint: oklch(78% 0.02 220); --plastic-alpha: 70%;
     --shadow-card: 0 1px 2px oklch(5% 0.02 225 / 0.4), 0 24px 48px -24px oklch(5% 0.02 225 / 0.7);
     --shadow-lift: 0 1px 1px oklch(5% 0.02 225 / 0.5), 8px 18px 28px -14px oklch(5% 0.02 225 / 0.6), 18px 40px 60px -30px oklch(5% 0.02 225 / 0.6);
   }
@@ -56,6 +73,9 @@
     --color-band: oklch(24% 0.045 225); --color-band-ink: oklch(95% 0.012 220);
   --p-clear: oklch(40% 0.025 225); --p-fjot: oklch(48% 0.07 95); --p-ffocus: oklch(44% 0.06 195);
   --p-fstay: oklch(45% 0.055 60); --p-fsaver: oklch(42% 0.06 275);
+
+  --cap-hi: oklch(27% 0.003 250); --cap-lo: oklch(21% 0.003 250); --cap-legend: oklch(76% 0.004 250); --cap-rim: oklch(10% 0 0 / 0.6); --cap-drop: oklch(10% 0 0 / 0.45);
+  --panel: oklch(26% 0.004 250 / 0.8); --panel-ink: oklch(96% 0.002 250); --panel-ink-2: oklch(76% 0.004 250); --panel-ink-3: oklch(62% 0.004 250); --panel-rule: oklch(100% 0 0 / 0.1); --panel-select: oklch(100% 0 0 / 0.08);
   --light: oklch(40% 0.03 220); --glint: oklch(78% 0.02 220); --plastic-alpha: 70%;
   --shadow-card: 0 1px 2px oklch(5% 0.02 225 / 0.4), 0 24px 48px -24px oklch(5% 0.02 225 / 0.7);
   --shadow-lift: 0 1px 1px oklch(5% 0.02 225 / 0.5), 8px 18px 28px -14px oklch(5% 0.02 225 / 0.6), 18px 40px 60px -30px oklch(5% 0.02 225 / 0.6);

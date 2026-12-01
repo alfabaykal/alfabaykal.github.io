@@ -50,6 +50,12 @@
         <a href="#apps">Apps</a>
         <a href="#questions">Questions</a>
       </nav>
+      <div class="extras" aria-label="Menu bar">
+        <span class="extra" title="fjot"><i class="ph ph-note" aria-hidden="true"></i><span class="visually-hidden">fjot</span></span>
+        <span class="extra" id="ffocus-item" title="ffocus"><i class="ph ph-timer" aria-hidden="true"></i><span class="visually-hidden">ffocus, idle</span></span>
+        <span class="extra" id="fstay-item" title="fstay"><span class="pug" aria-hidden="true"></span><span class="visually-hidden">fstay, off</span></span>
+        <span class="extra" title="fsaver"><i class="ph ph-moon-stars" aria-hidden="true"></i><span class="visually-hidden">fsaver</span></span>
+      </div>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
         <i class="ph ph-circle-half" aria-hidden="true"></i>
         <i class="ph ph-sun" aria-hidden="true"></i>
@@ -62,23 +68,57 @@
     <div class="hero-wrap">
     <div class="light" id="light" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="hero container">
-      <h1>Give your F&nbsp;keys a&nbsp;job</h1>
-      <p class="lead">macOS leaves F13 to F19 blank. Each app gives one a&nbsp;job.</p>
-
-      <div class="tray" role="group" aria-label="Keys F13 to F19">
-        <button class="key" type="button" data-key="F13"><span class="legend">F13</span></button>
-        <button class="key" type="button" data-key="F14"><span class="legend">F14</span></button>
-        <button class="key" type="button" data-key="F15"><span class="legend">F15</span></button>
-        <button class="key" type="button" data-key="F16" data-app="fjot"><span class="legend">F16</span><b>fjot</b></button>
-        <button class="key" type="button" data-key="F17" data-app="ffocus"><span class="legend">F17</span><b>ffocus</b></button>
-        <button class="key" type="button" data-key="F18" data-app="fstay"><span class="legend">F18</span><b>fstay</b></button>
-        <button class="key" type="button" data-key="F19" data-app="fsaver"><span class="legend">F19</span><b>fsaver</b></button>
+      <div class="hero-text">
+        <h1>Give your F&nbsp;keys a&nbsp;job</h1>
+        <p class="lead">macOS leaves F13 to F19 blank. Each app gives one a&nbsp;job.</p>
+        <p class="readout" id="readout" aria-live="polite">Press F16 to F19 here or on your keyboard. Hold F16 to see the stickies.</p>
       </div>
-      <div>
-        <p class="readout" id="readout" aria-live="polite">
-          <i class="ph ph-hand-pointing" aria-hidden="true"></i>
-          <span>Press F16, F17, F18 or F19. If your keyboard has them, the real keys work too.</span>
-        </p>
+
+      <div class="board">
+        <ol class="callouts" aria-hidden="true"><li class="free" style="--x:127"><span>free</span></li><li class="free" style="--x:204"><span>free</span></li><li class="free" style="--x:281"><span>free</span></li><li class="app" style="--x:372"><span>fjot</span></li><li class="app" style="--x:450"><span>ffocus</span></li><li class="app" style="--x:527"><span>fstay</span></li><li class="app" style="--x:605"><span>fsaver</span></li></ol>
+        <div class="kb" role="group" aria-label="The top right corner of a Magic Keyboard with Numeric Keypad. F13 to F19 work." style="--kw:682;--kh:463">
+          <span class="cap touchid" style="--x:36;--y:13;--w:68;--h:65"><span class="legend"><span class="tid"></span></span></span>
+          <span class="cap br" style="--x:-80;--y:88;--w:183;--h:65"><span class="legend">delete</span></span>
+          <span class="cap two" style="--x:3;--y:163;--w:100;--h:65"><span class="legend">|<br>\</span></span>
+          <span class="cap br" style="--x:-80;--y:238;--w:183;--h:65"><span class="legend">return</span></span>
+          <span class="cap br" style="--x:-80;--y:313;--w:183;--h:65"><span class="legend">shift</span></span>
+          <span class="cap br" style="--x:-80;--y:388;--w:183;--h:65"><span class="legend"><span class="tr">⌃</span>control</span></span>
+          <button class="key fkey" type="button" data-key="F13" aria-label="F13, free" style="--x:127;--y:13;--w:68;--h:65"><span class="legend">F13</span></button>
+          <button class="key fkey" type="button" data-key="F14" aria-label="F14, free" style="--x:204;--y:13;--w:68;--h:65"><span class="legend">F14</span></button>
+          <button class="key fkey" type="button" data-key="F15" aria-label="F15, free" style="--x:281;--y:13;--w:68;--h:65"><span class="legend">F15</span></button>
+          <button class="key fkey" type="button" data-key="F16" data-app="fjot" aria-label="F16, fjot" style="--x:372;--y:13;--w:68;--h:65"><span class="legend">F16</span></button>
+          <button class="key fkey" type="button" data-key="F17" data-app="ffocus" aria-label="F17, ffocus" style="--x:450;--y:13;--w:68;--h:65"><span class="legend">F17</span></button>
+          <button class="key fkey" type="button" data-key="F18" data-app="fstay" aria-label="F18, fstay" style="--x:527;--y:13;--w:68;--h:65"><span class="legend">F18</span></button>
+          <button class="key fkey corner" type="button" data-key="F19" data-app="fsaver" aria-label="F19, fsaver" style="--x:605;--y:13;--w:68;--h:65"><span class="legend">F19</span></button>
+          <span class="cap " style="--x:127;--y:88;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 10 12" class="ico"><rect x="1" y="1" width="8" height="10" rx="1.2" fill="none" stroke="currentColor"/><path d="M3 4h4M3 6h4M3 8h2.5" stroke="currentColor"/></svg></span></span>
+          <span class="cap word" style="--x:204;--y:88;--w:68;--h:65"><span class="legend">home</span></span>
+          <span class="cap word two" style="--x:281;--y:88;--w:68;--h:65"><span class="legend">page<br>up</span></span>
+          <span class="cap " style="--x:127;--y:163;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 14 10" class="ico"><path d="M1 1h8.5L13 5l-3.5 4H1z" fill="none" stroke="currentColor" stroke-linejoin="round"/><path d="M4 3.2l3.6 3.6M7.6 3.2L4 6.8" stroke="currentColor"/></svg></span></span>
+          <span class="cap word" style="--x:204;--y:163;--w:68;--h:65"><span class="legend">end</span></span>
+          <span class="cap word two" style="--x:281;--y:163;--w:68;--h:65"><span class="legend">page<br>down</span></span>
+          <span class="cap arrow" style="--x:204;--y:313;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 10 10" class="tri"><path d="M5 2 9 8H1z" fill="currentColor"/></svg></span></span>
+          <span class="cap arrow" style="--x:127;--y:388;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 10 10" class="tri"><path d="M2 5 8 1v8z" fill="currentColor"/></svg></span></span>
+          <span class="cap arrow" style="--x:204;--y:388;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 10 10" class="tri"><path d="M5 8 1 2h8z" fill="currentColor"/></svg></span></span>
+          <span class="cap arrow" style="--x:281;--y:388;--w:68;--h:65"><span class="legend"><svg viewBox="0 0 10 10" class="tri"><path d="M8 5 2 9V1z" fill="currentColor"/></svg></span></span>
+          <span class="cap word" style="--x:372;--y:88;--w:68;--h:65"><span class="legend">clear</span></span>
+          <span class="cap sym" style="--x:450;--y:88;--w:68;--h:65"><span class="legend">=</span></span>
+          <span class="cap sym" style="--x:527;--y:88;--w:68;--h:65"><span class="legend">/</span></span>
+          <span class="cap sym" style="--x:605;--y:88;--w:68;--h:65"><span class="legend">*</span></span>
+          <span class="cap digit" style="--x:372;--y:163;--w:68;--h:65"><span class="legend">7</span></span>
+          <span class="cap digit" style="--x:450;--y:163;--w:68;--h:65"><span class="legend">8</span></span>
+          <span class="cap digit" style="--x:527;--y:163;--w:68;--h:65"><span class="legend">9</span></span>
+          <span class="cap sym" style="--x:605;--y:163;--w:68;--h:65"><span class="legend">−</span></span>
+          <span class="cap digit" style="--x:372;--y:238;--w:68;--h:65"><span class="legend">4</span></span>
+          <span class="cap digit" style="--x:450;--y:238;--w:68;--h:65"><span class="legend">5</span></span>
+          <span class="cap digit" style="--x:527;--y:238;--w:68;--h:65"><span class="legend">6</span></span>
+          <span class="cap sym" style="--x:605;--y:238;--w:68;--h:65"><span class="legend">+</span></span>
+          <span class="cap digit" style="--x:372;--y:313;--w:68;--h:65"><span class="legend">1</span></span>
+          <span class="cap digit" style="--x:450;--y:313;--w:68;--h:65"><span class="legend">2</span></span>
+          <span class="cap digit" style="--x:527;--y:313;--w:68;--h:65"><span class="legend">3</span></span>
+          <span class="cap bottom enter" style="--x:605;--y:313;--w:68;--h:140"><span class="legend">enter</span></span>
+          <span class="cap digit" style="--x:372;--y:388;--w:145;--h:65"><span class="legend">0</span></span>
+          <span class="cap sym" style="--x:527;--y:388;--w:68;--h:65"><span class="legend">.</span></span>
+        </div>
       </div>
     </div>
     </div>
@@ -207,110 +247,23 @@
     </div>
   </footer>
 
-  <div class="night" id="night" role="button" tabindex="-1" aria-label="Wake up"><span>Click or press a key to wake up</span></div>
+  <div class="fjot" id="fjot" role="dialog" aria-label="fjot notes" hidden>
+    <div class="q">
+      <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+      <input id="fjot-q" type="text" placeholder="Search or write a new note" aria-label="Search or write a new note" autocomplete="off" spellcheck="false">
+      <span class="hint" id="fjot-hint"><kbd>↩</kbd>Open</span>
+    </div>
+    <ul id="fjot-list" role="listbox" aria-label="Notes"></ul>
+    <textarea id="fjot-editor" aria-label="Note"></textarea>
+    <div class="foot">
+      <span><kbd>⌘P</kbd>Pin to Desktop</span><span><kbd>⌘⌫</kbd>Delete</span>
+      <span class="end"><kbd>⌘N</kbd>New</span><span><kbd>esc</kbd>Close</span>
+    </div>
+  </div>
+  <div class="stickies" id="stickies" hidden></div>
+  <div class="hud" id="hud" aria-hidden="true"></div>
+  <div class="night" id="night" role="button" tabindex="-1" aria-label="Wake up"><span>Move the mouse or press a key to wake up</span></div>
 
-  <script>
-    const readout = document.getElementById("readout");
-    const night = document.getElementById("night");
-    const keys = new Map([...document.querySelectorAll(".key")].map(key => [key.dataset.key, key]));
-    let focusTimer = null;
-    let focusLeft = 0;
-    let awake = false;
-
-    const say = (icon, html) => { readout.innerHTML = `${icon}<span>${html}</span>`; };
-    const icon = name => `<i class="ph ph-${name}" aria-hidden="true"></i>`;
-    const pug = state => `<img src="/fstay/pug-${state}.png" alt="">`;
-    const clock = seconds => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-
-    const stopFocus = () => { clearInterval(focusTimer); focusTimer = null; keys.get("F17").classList.remove("on"); };
-
-    const actions = {
-      F16() {
-        say(icon("note-pencil"), "fjot: a notes window opens. Type to write or search; hold the key to see your stickies");
-      },
-      F17() {
-        if (focusTimer) {
-          stopFocus();
-          say(icon("timer"), "ffocus paused. In the app, press twice to stop.");
-          return;
-        }
-        focusLeft = focusLeft > 0 ? focusLeft : 25 * 60;
-        // Count from a deadline, not from ticks: browsers slow timers in background tabs.
-        const deadline = Date.now() + focusLeft * 1000;
-        keys.get("F17").classList.add("on");
-        const tick = () => {
-          focusLeft = Math.max(0, Math.round((deadline - Date.now()) / 1000));
-          if (focusLeft === 0) { stopFocus(); say(icon("timer"), "ffocus: time for a break"); return; }
-          say(icon("timer"), `ffocus: <strong>${clock(focusLeft)}</strong> of focus left`);
-        };
-        tick();
-        focusTimer = setInterval(tick, 1000);
-      },
-      F18() {
-        awake = !awake;
-        keys.get("F18").classList.toggle("on", awake);
-        say(pug(awake ? "awake" : "asleep"), awake
-          ? "fstay: the pug is awake, and so is your Mac"
-          : "fstay: the pug is asleep. Your Mac may sleep again");
-      },
-      F19() {
-        night.classList.add("on");
-        night.focus();
-        say(icon("moon"), "fsaver started the screen saver");
-      },
-    };
-
-    const free = key => say(icon("plus-circle"), `${key} is free. The next app will take it.`);
-
-    const press = name => {
-      if (!keys.has(name)) return;
-      (actions[name] || (() => free(name)))();
-    };
-
-    keys.forEach((key, name) => key.addEventListener("click", () => press(name)));
-
-    // The real F13 to F19 keys, where the keyboard has them and macOS lets the browser see them.
-    document.addEventListener("keydown", event => {
-      if (night.classList.contains("on")) return;
-      const key = keys.get(event.key);
-      if (!key || event.repeat) return;
-      event.preventDefault();
-      key.classList.add("down");
-      press(event.key);
-    });
-    document.addEventListener("keyup", event => keys.get(event.key)?.classList.remove("down"));
-
-    const wake = () => { night.classList.remove("on"); keys.get("F19").focus(); };
-    night.addEventListener("click", wake);
-    night.addEventListener("keydown", event => { event.preventDefault(); wake(); });
-
-    // The apps switcher: without script every panel shows; with it, the tabs pick one.
-    const tablist = document.querySelector("[role=tablist]");
-    const tabs = [...tablist.querySelectorAll("[role=tab]")];
-    const select = tab => tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    tablist.hidden = false;
-    select(tabs[0]);
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", event => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-        if (!step) return;
-        const next = tabs[(i + step + tabs.length) % tabs.length];
-        select(next);
-        next.focus();
-      });
-    });
-
-    // The bar gets its rule once the banner has scrolled away; the window light rests off screen.
-    const bar = document.getElementById("bar");
-    const light = document.getElementById("light");
-    new IntersectionObserver(([e]) => bar.classList.toggle("is-stuck", !e.isIntersecting)).observe(document.querySelector(".banner"));
-    new IntersectionObserver(([e]) => light.classList.toggle("is-paused", !e.isIntersecting)).observe(light);
-  </script>
+  <script src="/assets/demo.js"></script>
 </body>
 </html>
