@@ -91,7 +91,9 @@
     step++;
     if (step >= 16 * 32) { step = 64; newSong(); }
   };
-  const tick = () => { while (next < ctx.currentTime + 0.15) { schedule(next); next += 60 / bpm / 4; } };
+  // Lookahead after web.dev's "A tale of two clocks": 25 ms ticks queue notes ahead of the audio clock.
+  // A hidden tab runs its timers about once a second, so it queues further ahead to keep the music unbroken.
+  const tick = () => { const ahead = document.hidden ? 1.5 : 0.15; while (next < ctx.currentTime + ahead) { schedule(next); next += 60 / bpm / 4; } };
 
   window.lofi = {
     get playing() { return playing; },
