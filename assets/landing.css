@@ -1,10 +1,10 @@
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Dose (deal 3/3, seed four-free-mac-menu-a689·6ee1f7f9·2026-12-01·r0) · redesign: full · draw: b69e89
- * hero: Corridor, the keyboard under the head · nav: banner over a retracting bar · footer: statement · imagery: the product (App Store screenshots) · signature: the F13 to F19 corner of a Magic Keyboard, each key doing what its app does (white keys in light, black keys in dark) · dose: night ground in dark mode, accent moved to Baikal sky
+ * hero: Corridor, the keyboard under the head · nav: banner over a retracting bar · footer: statement · imagery: the product (App Store screenshots) · signature: a photograph of my Magic Keyboard's corner whose F13 to F19 keys do what each app does · dose: night ground in dark mode, accent moved to Baikal sky
  * axes: light/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, no store link exists yet, so the keyboard itself is the hero's action and the close says when links arrive */
 /* Hallmark · waive 24b · .fjot .q, .sticky, .hud .card · sizes taken from the apps' own SwiftUI layouts so the demo matches them */
 /* Hallmark · waive 29 · .fjot, .hud · the notes panel and the focus effects reproduce the apps' real popover and glass materials */
-/* Hallmark · waive 37 · --font-key · Apple's system face sets the key legends and app panels on the keyboard replica */
+/* Hallmark · waive 37 · --font-key · Apple's system face sets the app panels that reproduce fjot */
 /* Hallmark · waive 8 · redesign keeps the order of the content · keys, apps, shared and questions stay in that order in a new composition */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -67,49 +67,30 @@ a:hover { text-decoration-thickness: 2px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .light span { opacity: 0.35; } }
 :root[data-theme="dark"] .light span { opacity: 0.35; }
 
-/* The keyboard: the top right corner of a Magic Keyboard with Touch ID and Numeric Keypad, drawn from Apple's
-   own diagram (keys 68 by 65 units, 10 apart, corners at 5 units; F19 and enter take the case's rounded corner).
-   White keys on silver in light mode, black keys on silver in dark mode, as Apple sells it. */
-.board { container-type: inline-size; width: 100%; }
-.kb {
-  --k: min(76px, 100cqi / 10); --u: calc(var(--k) / 68);
-  position: relative; width: calc(var(--kw) * var(--u)); height: calc(var(--kh) * var(--u)); margin-left: auto;
-  border-radius: 0 calc(26 * var(--u)) calc(26 * var(--u)) 0;
-  background: linear-gradient(var(--alu-hi), var(--alu-lo));
-  box-shadow: inset 0 1px 0 var(--cap-hi), inset -1px 0 0 var(--alu-edge), inset 0 -1px 0 var(--alu-edge), 0 30px 50px -30px var(--cap-drop);
-  -webkit-mask-image: linear-gradient(to right, transparent, black calc(150 * var(--u)));
-  mask-image: linear-gradient(to right, transparent, black calc(150 * var(--u)));
+/* The keyboard: a photograph of my own Magic Keyboard, straightened and cut from the table.
+   F13 to F19 are buttons laid exactly over their keys; each carries its own slice of the photo,
+   so a press can sink the key a little. The keyboard fades out to the left, where it goes on. */
+.board { width: 100%; }
+.kb { position: relative; width: 100%; aspect-ratio: 1869 / 1220; -webkit-mask-image: linear-gradient(to right, transparent, black 14%); mask-image: linear-gradient(to right, transparent, black 14%); filter: drop-shadow(0 24px 30px var(--cap-drop)); }
+.kb img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kb .key {
+  position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); padding: 0; border: 0; cursor: pointer;
+  border-radius: 6% / 6.5%;
+  background: url("/assets/keyboard.webp") var(--bx) var(--by) / var(--bw) var(--bh) no-repeat;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform 70ms var(--ease-out), filter 70ms var(--ease-out);
 }
-.kb > * {
-  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
-  border-radius: calc(5 * var(--u));
-  background: linear-gradient(var(--cap-hi), var(--cap-lo));
-  box-shadow: 0 0 0 0.5px var(--cap-rim), 0 1px 0 0.5px var(--cap-rim), 0 2px 3px var(--cap-drop);
-  color: var(--cap-legend); font: 400 calc(13 * var(--u))/1.15 var(--font-key);
-}
-.kb .legend { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-.kb .fkey .legend, .kb .bottom .legend { place-items: end center; inset: auto 0 18% 0; font-size: calc(9.5 * var(--u)); letter-spacing: 0.02em; }
-.kb .enter .legend { font-size: calc(12 * var(--u)); bottom: 9%; }
-.kb .digit .legend { font-size: calc(22 * var(--u)); font-weight: 300; }
-.kb .sym .legend { font-size: calc(17 * var(--u)); font-weight: 300; }
-.kb .arrow .legend { font-size: calc(8 * var(--u)); }
-.kb .br .legend { place-items: end end; inset: auto 12% 14% auto; }
-.kb .br .tr { position: absolute; right: 0; bottom: calc(26 * var(--u)); font-size: calc(15 * var(--u)); }
-.kb .two .legend { line-height: 1.25; }
-.kb .ico { width: calc(14 * var(--u)); height: auto; stroke-width: 1.1; }
-.kb .tid { width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%; box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--cap-legend); opacity: 0.55; }
-.kb .corner { border-top-right-radius: calc(18 * var(--u)); }
-.kb .enter { border-bottom-right-radius: calc(18 * var(--u)); }
-
-.kb .key { padding: 0; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 60ms var(--ease-out), box-shadow 60ms var(--ease-out); }
-.kb .key:hover { filter: brightness(1.02); }
-.kb .key:active, .kb .key.down { transform: translateY(1.5px); box-shadow: 0 0 0 0.5px var(--cap-rim), 0 0 0 0.5px var(--cap-rim), 0 0.5px 1px var(--cap-drop); }
-.kb .key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; z-index: 1; }
+.kb .key.corner { border-top-right-radius: 34% 36%; }
+.kb .key:hover { filter: brightness(1.03); }
+.kb .key:active, .kb .key.down { transform: translateY(1.5%) scale(0.985); filter: brightness(0.96); }
+.kb .key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .kb .key:disabled { opacity: 0.55; cursor: not-allowed; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kb { filter: brightness(0.86) drop-shadow(0 24px 30px var(--cap-drop)); } }
+:root[data-theme="dark"] .kb { filter: brightness(0.86) drop-shadow(0 24px 30px var(--cap-drop)); }
 
 /* Callouts over the F keys, the way Apple labels its diagrams. */
-.callouts { position: relative; list-style: none; margin: 0 0 var(--space-2xs) auto; padding: 0; width: calc(var(--kw, 682) * var(--u)); height: 44px; --k: min(76px, 100cqi / 10); --u: calc(var(--k) / 68); --kw: 682; font-size: var(--text-sm); }
-.callouts li { position: absolute; bottom: 0; left: calc((var(--x) + 34) * var(--u)); transform: translateX(-50%); display: grid; justify-items: center; gap: var(--space-2xs); color: var(--color-muted); white-space: nowrap; }
+.callouts { position: relative; list-style: none; margin: 0 0 var(--space-2xs); padding: 0; height: 44px; font-size: var(--text-sm); }
+.callouts li { position: absolute; bottom: 0; left: var(--c); transform: translateX(-50%); display: grid; justify-items: center; gap: var(--space-2xs); color: var(--color-muted); white-space: nowrap; }
 .callouts li::after { content: ""; width: 1px; height: 14px; background: currentColor; opacity: 0.6; }
 .callouts .app { color: var(--color-ink); font-weight: 500; }
 
@@ -268,4 +249,4 @@ footer { padding-block: var(--space-3xl) var(--space-2xl); }
 }
 .icons b { font: 500 var(--text-md)/1 var(--font-body); color: var(--color-paper); }
 .panel:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: var(--radius-card); }
-.kb .tri { width: calc(6 * var(--u)); height: auto; }
+.legal { margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-muted); max-width: 72ch; }
