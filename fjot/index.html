@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fjot</title>
+  <meta name="description" content="fjot opens a notes window with one key from F13 to F19 on the full-size Magic Keyboard. Hold the key to see your pinned stickies.">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
+  <style>
+    .hero { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .key {
+      width: 7rem; height: 7rem; border: 0; border-radius: 1.1rem;
+      background: linear-gradient(#ffffff, #f1f3f5);
+      box-shadow: 0 1px 0 #d4d9dd, 0 6px 0 #c3cad0, 0 10px 18px rgba(13, 58, 77, 0.18);
+      color: #4a545b; font: 400 1.05rem/1 "Golos Text", system-ui, sans-serif;
+      display: grid; place-items: end start; padding: 0.9rem 1rem; cursor: pointer;
+      touch-action: none; user-select: none; -webkit-user-select: none;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+    }
+    .key.down { transform: translateY(5px); box-shadow: 0 1px 0 #d4d9dd, 0 1px 0 #c3cad0, 0 4px 8px rgba(13, 58, 77, 0.18); }
+    .key-hint { font-size: 0.9375rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+    /* The demo: while the key is held, a sticky shows in the corner, as on the Mac. */
+    .sticky {
+      position: fixed; right: 1.5rem; top: 1.5rem; z-index: 10; width: 13rem; min-height: 13rem;
+      padding: 1rem 1.1rem; border-radius: 3px;
+      background: linear-gradient(#fff59e, #ffeb80); color: #2b2510;
+      box-shadow: 0 10px 30px rgba(7, 33, 44, 0.28);
+      font: 400 0.9rem/1.55 "Golos Text", system-ui, sans-serif;
+      opacity: 0; transform: translateY(-6px); pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .sticky.on { opacity: 1; transform: none; }
+    .sticky b { display: block; font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .sticky s { opacity: 0.45; }
+    @media (prefers-reduced-motion: reduce) { .key, .sticky { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/"><i class="ph ph-arrow-left" aria-hidden="true"></i>alfabaykal</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">
+        <i class="ph ph-circle-half" aria-hidden="true"></i>
+        <i class="ph ph-sun" aria-hidden="true"></i>
+        <i class="ph ph-moon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="hero">
+      <div>
+        <button class="key" id="key" type="button" aria-describedby="key-hint">F16</button>
+        <p class="key-hint" id="key-hint">Hold it.</p>
+      </div>
+      <div>
+        <h1 class="wordmark">fjot</h1>
+      </div>
+    </div>
+
+    <p class="lede">Tap one key and write. Hold it to see your stickies.</p>
+
+    <p>Tap F16 in any app and a notes window drops down with the cursor in its one field. Type a line and press Return: that is a new note. Type a few letters instead and the field finds the notes that start with them. Everything saves as you type. Tap F16 again, or press Esc, and you are back where you were.</p>
+    <p>Pin a note with ⌘P and it becomes a yellow sticky. The stickies stay out of your way until you hold F16; let go and they are gone.</p>
+
+    <h2>Typing is quick</h2>
+    <ul class="steps">
+      <li>Start a line with <code>-</code> for a bullet, <code>1.</code> for a numbered list or <code>[]</code> for a checkbox. Return carries the list on; Return on an empty item ends it.</li>
+      <li>Click a checkbox, or press ⌘↩, to tick it.</li>
+      <li><code>**bold**</code>, <code>_italic_</code>, <code>`code`</code> and <code>#</code> headings show as you write them.</li>
+      <li>⌘N starts a fresh note, ⌘F jumps back to the field, ⌘⌫ deletes a note, with a few seconds to undo.</li>
+    </ul>
+
+    <h2>Set it up</h2>
+    <ol class="steps">
+      <li>Install fjot from the Mac App Store. It is free and coming soon.</li>
+      <li>Open it. A note icon appears in the menu bar.</li>
+      <li>Tap F16. To use another key, pick one from F13 to F19 in the menu.</li>
+    </ol>
+
+    <h2>Questions</h2>
+    <p><b>Where are my notes?</b> On this Mac, in fjot’s own storage. They do not sync and never leave the Mac.</p>
+    <p><b>Can I edit a sticky?</b> Yes, while the notes window is open: click into the sticky and type, or drag it by its top edge. While you only hold F16, stickies are for reading.</p>
+    <p><b>The key does nothing.</b> Another app may hold it. The menu says so; pick a different key there.</p>
+    <p><b>Does it need any permissions?</b> No. fjot runs in the App Store sandbox and asks for none.</p>
+
+    <h2>Support</h2>
+    <p>Found a bug or have an idea? <a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</p>
+    <p>fjot is free. If it keeps your thoughts in one place, you can leave a tip from its menu.</p>
+
+    <footer>
+      <a href="/fjot/privacy/">Privacy policy</a>
+    </footer>
+  </main>
+
+  <div class="sticky" id="sticky" aria-hidden="true">
+    <b>Groceries</b>
+    • oat milk<br>
+    • rye bread<br>
+    ☑ <s>lemons</s><br>
+    ☐ coffee beans
+  </div>
+
+  <script>
+    const key = document.getElementById("key");
+    const sticky = document.getElementById("sticky");
+    const show = on => { key.classList.toggle("down", on); sticky.classList.toggle("on", on); };
+    key.addEventListener("pointerdown", event => { key.setPointerCapture(event.pointerId); show(true); });
+    for (const name of ["pointerup", "pointercancel"]) key.addEventListener(name, () => show(false));
+    key.addEventListener("keydown", event => { if ((event.key === " " || event.key === "Enter") && !event.repeat) show(true); });
+    key.addEventListener("keyup", () => show(false));
+    key.addEventListener("blur", () => show(false));
+  </script>
+</body>
+</html>

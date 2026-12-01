@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
-  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fsaver, ffocus and fstay each give one of them a job. Free, no permissions.">
+  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fjot, ffocus, fstay and fsaver each give one of them a job. Free, no permissions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alfabaykal.github.io/">
   <meta property="og:title" content="Give your F keys a job">
@@ -142,19 +142,25 @@
       <button class="key" type="button" data-key="F13">F13</button>
       <button class="key" type="button" data-key="F14">F14</button>
       <button class="key" type="button" data-key="F15">F15</button>
-      <button class="key" type="button" data-key="F16">F16</button>
+      <button class="key" type="button" data-key="F16" data-app="fjot">F16<b>fjot</b></button>
       <button class="key" type="button" data-key="F17" data-app="ffocus">F17<b>ffocus</b></button>
       <button class="key" type="button" data-key="F18" data-app="fstay">F18<b>fstay</b></button>
       <button class="key" type="button" data-key="F19" data-app="fsaver">F19<b>fsaver</b></button>
     </div>
     <p class="readout" id="readout" aria-live="polite">
       <i class="ph ph-hand-pointing" aria-hidden="true"></i>
-      <span>Press F17, F18 or F19. If your keyboard has them, the real keys work too.</span>
+      <span>Press F16, F17, F18 or F19. If your keyboard has them, the real keys work too.</span>
     </p>
 
     <h2>The apps</h2>
-    <p class="muted">All three are waiting for App Store review. Links to the store appear here once Apple approves them.</p>
+    <p class="muted">The apps are waiting for App Store review. Links to the store appear here once Apple approves them.</p>
     <ul class="apps">
+      <li>
+        <img src="/fjot/icon.png" alt="">
+        <h3><a href="/fjot/">fjot</a></h3>
+        <span class="fkey">F16</span>
+        <p>Opens a notes window: type to write or search. Hold the key to see your pinned stickies.</p>
+      </li>
       <li>
         <img src="/ffocus/icon.png" alt="">
         <h3><a href="/ffocus/">ffocus</a></h3>
@@ -193,7 +199,7 @@
       <dd>The app can't use a key another app already holds. It says so at the top of its menu, and you pick another key there.</dd>
       <dt>Are they really free?</dt>
       <dd>Yes. Nothing is locked. If an app earns it, you can leave a tip through the App Store.</dd>
-      <dt>Found a bug or have an idea for F13 to F16?</dt>
+      <dt>Found a bug or have an idea for F13 to F15?</dt>
       <dd><a href="https://github.com/alfabaykal/alfabaykal.github.io/issues">Open an issue on GitHub</a>.</dd>
     </dl>
 
@@ -204,6 +210,7 @@
       </nav>
       <nav aria-label="Privacy policies">
         <span>Privacy:</span>
+        <a href="/fjot/privacy/">fjot</a>
         <a href="/ffocus/privacy/">ffocus</a>
         <a href="/fstay/privacy/">fstay</a>
         <a href="/fsaver/privacy/">fsaver</a>
@@ -229,6 +236,9 @@
     const stopFocus = () => { clearInterval(focusTimer); focusTimer = null; keys.get("F17").classList.remove("on"); };
 
     const actions = {
+      F16() {
+        say(icon("note-pencil"), "fjot: a notes window opens. Type to write or search; hold the key to see your stickies");
+      },
       F17() {
         if (focusTimer) {
           stopFocus();
