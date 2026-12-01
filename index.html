@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>alfabaykal: small Mac apps for the F13 to F19 keys</title>
-  <meta name="description" content="The full-size Magic Keyboard has seven keys, F13 to F19, that macOS leaves blank. fbeat, fjot, ffocus, fstay and fsaver each give one of them a job. Free, no permissions.">
+  <link rel="canonical" href="https://alfabaykal.github.io/">
+  <title>alfabaykal: five free Mac apps for the F13 to F19 keys</title>
+  <meta name="description" content="F13 to F19 on the full-size Magic Keyboard do nothing in macOS. Five free Mac apps give each key a job: lo-fi, notes, focus, keep awake, screen saver.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alfabaykal.github.io/">
   <meta property="og:title" content="Give your F keys a job">
-  <meta property="og:description" content="Small Mac apps for the F13 to F19 keys. Free, no permissions.">
+  <meta property="og:description" content="Five free Mac apps for the F13 to F19 keys. No Accessibility access needed.">
   <meta property="og:image" content="https://alfabaykal.github.io/assets/shots/fsaver.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png">
@@ -20,6 +21,9 @@
   <script src="/assets/theme.js"></script>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://alfabaykal.github.io/#developer", "name": "alfabaykal", "url": "https://alfabaykal.github.io/", "sameAs": ["https://github.com/alfabaykal", "https://ko-fi.com/alfabaykal"]}, {"@type": "WebSite", "@id": "https://alfabaykal.github.io/#website", "url": "https://alfabaykal.github.io/", "name": "alfabaykal", "publisher": {"@id": "https://alfabaykal.github.io/#developer"}}]}
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -28,7 +32,7 @@
       { "@type": "Question", "name": "Do the apps need Accessibility access?", "acceptedAnswer": { "@type": "Answer", "text": "No. They listen only for the one key you chose, through a standard macOS hotkey." } },
       { "@type": "Question", "name": "What if another app already uses my key?", "acceptedAnswer": { "@type": "Answer", "text": "The app can’t use a key another app already holds. It says so at the top of its menu, and you pick another key there." } },
       { "@type": "Question", "name": "Are they really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is locked. If an app earns it, you can leave a tip through the App Store." } },
-      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "fjot, ffocus, fstay and fsaver are waiting for App Store review, and fbeat follows. Links appear here once Apple approves them." } }
+      { "@type": "Question", "name": "When can I download them?", "acceptedAnswer": { "@type": "Answer", "text": "All five are waiting for App Store review. Links appear here once Apple approves them." } }
     ]
   }
   </script>
@@ -79,18 +83,18 @@
         <ol class="callouts" aria-hidden="true"><li class="app" style="--c:33.393%"><span>fbeat</span></li><li class="free" style="--c:42.321%"><span>free</span></li><li class="free" style="--c:51.250%"><span>free</span></li><li class="app" style="--c:64.643%"><span>fjot</span></li><li class="app" style="--c:73.571%"><span>ffocus</span></li><li class="app" style="--c:82.500%"><span>fstay</span></li><li class="app" style="--c:91.429%"><span>fsaver</span></li></ol>
         <div class="kb" role="group" aria-label="A sketch of a full-size keyboard. F13 to F19 work." style="--ar:1120/732">
           <span class="case" aria-hidden="true"></span>
-          <span class="cap " style="--l:-1.786%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:7.143%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:16.071%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:7.143%;--t:26.776%;--w:16.786%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:-10.714%;--t:26.776%;--w:16.786%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:11.607%;--t:40.437%;--w:12.321%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:2.679%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:4.911%;--t:54.098%;--w:19.018%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:-4.018%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:0.446%;--t:67.760%;--w:23.482%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:13.839%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
-          <span class="cap " style="--l:2.679%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:-1.786%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:7.143%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:16.071%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:7.143%;--t:26.776%;--w:16.786%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:-10.714%;--t:26.776%;--w:16.786%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:11.607%;--t:40.437%;--w:12.321%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:2.679%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:4.911%;--t:54.098%;--w:19.018%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:-4.018%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:0.446%;--t:67.760%;--w:23.482%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:13.839%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
+          <span aria-hidden="true" class="cap " style="--l:2.679%;--t:81.421%;--w:10.089%;--h:12.022%"><span class="legend"></span></span>
           <button class="key" type="button" data-key="F13" data-app="fbeat" aria-label="F13, fbeat" style="--l:29.464%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F13</span></button>
           <button class="key" type="button" data-key="F14" aria-label="F14, free" style="--l:38.393%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F14</span></button>
           <button class="key" type="button" data-key="F15" aria-label="F15, free" style="--l:47.321%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F15</span></button>
@@ -98,34 +102,34 @@
           <button class="key" type="button" data-key="F17" data-app="ffocus" aria-label="F17, ffocus" style="--l:69.643%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F17</span></button>
           <button class="key" type="button" data-key="F18" data-app="fstay" aria-label="F18, fstay" style="--l:78.571%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F18</span></button>
           <button class="key" type="button" data-key="F19" data-app="fsaver" aria-label="F19, fsaver" style="--l:87.500%;--t:6.284%;--w:7.857%;--h:12.022%"><span class="legend">F19</span></button>
-          <span class="cap word" style="--l:29.464%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">help</span></span>
-          <span class="cap word" style="--l:38.393%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">home</span></span>
-          <span class="cap word" style="--l:47.321%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">pg up</span></span>
-          <span class="cap word" style="--l:29.464%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">del</span></span>
-          <span class="cap word" style="--l:38.393%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">end</span></span>
-          <span class="cap word" style="--l:47.321%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">pg dn</span></span>
-          <span class="cap sym" style="--l:38.393%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">↑</span></span>
-          <span class="cap sym" style="--l:29.464%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">←</span></span>
-          <span class="cap sym" style="--l:38.393%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">↓</span></span>
-          <span class="cap sym" style="--l:47.321%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">→</span></span>
-          <span class="cap word" style="--l:60.714%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">clear</span></span>
-          <span class="cap sym" style="--l:69.643%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">=</span></span>
-          <span class="cap sym" style="--l:78.571%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">/</span></span>
-          <span class="cap sym" style="--l:87.500%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">*</span></span>
-          <span class="cap sym" style="--l:60.714%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">7</span></span>
-          <span class="cap sym" style="--l:69.643%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">8</span></span>
-          <span class="cap sym" style="--l:78.571%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">9</span></span>
-          <span class="cap sym" style="--l:87.500%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">−</span></span>
-          <span class="cap sym" style="--l:60.714%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">4</span></span>
-          <span class="cap sym" style="--l:69.643%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">5</span></span>
-          <span class="cap sym" style="--l:78.571%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">6</span></span>
-          <span class="cap sym" style="--l:87.500%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">+</span></span>
-          <span class="cap sym" style="--l:60.714%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">1</span></span>
-          <span class="cap sym" style="--l:69.643%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">2</span></span>
-          <span class="cap sym" style="--l:78.571%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">3</span></span>
-          <span class="cap word bottom" style="--l:87.500%;--t:67.760%;--w:7.857%;--h:25.683%"><span class="legend">enter</span></span>
-          <span class="cap sym" style="--l:60.714%;--t:81.421%;--w:16.786%;--h:12.022%"><span class="legend">0</span></span>
-          <span class="cap sym" style="--l:78.571%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">.</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:29.464%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">help</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:38.393%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">home</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:47.321%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">pg up</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:29.464%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">del</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:38.393%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">end</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:47.321%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">pg dn</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:38.393%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">↑</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:29.464%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">←</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:38.393%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">↓</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:47.321%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">→</span></span>
+          <span aria-hidden="true" class="cap word" style="--l:60.714%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">clear</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:69.643%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">=</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:78.571%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">/</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:87.500%;--t:26.776%;--w:7.857%;--h:12.022%"><span class="legend">*</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:60.714%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">7</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:69.643%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">8</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:78.571%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">9</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:87.500%;--t:40.437%;--w:7.857%;--h:12.022%"><span class="legend">−</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:60.714%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">4</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:69.643%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">5</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:78.571%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">6</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:87.500%;--t:54.098%;--w:7.857%;--h:12.022%"><span class="legend">+</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:60.714%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">1</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:69.643%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">2</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:78.571%;--t:67.760%;--w:7.857%;--h:12.022%"><span class="legend">3</span></span>
+          <span aria-hidden="true" class="cap word bottom" style="--l:87.500%;--t:67.760%;--w:7.857%;--h:25.683%"><span class="legend">enter</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:60.714%;--t:81.421%;--w:16.786%;--h:12.022%"><span class="legend">0</span></span>
+          <span aria-hidden="true" class="cap sym" style="--l:78.571%;--t:81.421%;--w:7.857%;--h:12.022%"><span class="legend">.</span></span>
         </div>
       </div>
     </div>
@@ -203,7 +207,7 @@
         </div>
         <ul class="share">
           <li><h3>Free</h3><p>No ads and no account. A tip in the app is optional.</p></li>
-          <li><h3>No permissions</h3><p>They run in the App Store sandbox and never ask for Accessibility.</p></li>
+          <li><h3>No Accessibility access</h3><p>They run in the App Store sandbox and never ask for Accessibility.</p></li>
           <li><h3>Nothing collected</h3><p>Settings stay on your Mac.</p></li>
           <li><h3>Any key you like</h3><p>Move each app to any key from F13 to F19.</p></li>
         </ul>
