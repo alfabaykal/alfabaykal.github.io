@@ -139,10 +139,14 @@
     play(hud.querySelector("circle"), [{ strokeDashoffset: 0.3 }, { strokeDashoffset: 1 }], { duration: 900, delay: 100 });
     play(hud.querySelector(".card"), [{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "scale(1)", offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 1200 });
   };
-  // A soft two-note chime in place of the Mac's "Glass" sound.
+  // A soft two-note chime in place of the Mac's "Glass" sound. The audio context is made on the F17 press,
+  // inside the user's input, because sound started later from a timer falls under the autoplay rules.
+  let audio = null;
+  const unlockAudio = () => { try { audio ??= new AudioContext(); audio.resume(); } catch {} };
   const chime = () => {
     try {
-      const ctx = new AudioContext(), now = ctx.currentTime;
+      const ctx = audio; if (!ctx) return;
+      const now = ctx.currentTime;
       [1318.5, 1975.5].forEach((f, i) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
@@ -177,6 +181,7 @@
     clearInterval(ticker); state = "idle"; left = FOCUS; drawItem(); stopEffect(); say("ffocus: stopped.");
   };
   const ffocusPress = () => {
+    unlockAudio();
     if (pending) { clearTimeout(pending); pending = null; stop(); return; }
     pending = setTimeout(() => { pending = null; single(); }, DOUBLE_MS);
   };
